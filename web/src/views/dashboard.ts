@@ -1,5 +1,6 @@
 import { CATEGORIES, type Category, type ConverterDef } from '../types';
 import { icon, logo } from '../ui/icons';
+import { navigate } from '../router';
 import { state } from '../state';
 import { api } from '../api';
 import { toast } from '../ui/toast';
@@ -58,7 +59,7 @@ export function renderDashboard(): HTMLElement {
         </div>
         <div class="search-results" id="search-results" hidden></div>
         <div class="hero-chips">
-          ${QUICK_CHIPS.map(([label, id]) => `<button class="chip" data-quick="${id}">${label}</button>`).join('')}
+          ${QUICK_CHIPS.map(([label, id]) => `<a class="chip" href="/tool/${id}">${label}</a>`).join('')}
         </div>
       </div>
     </div>
@@ -67,13 +68,13 @@ export function renderDashboard(): HTMLElement {
       <section class="home-section">
         <div class="home-section-head">
           <h2>What do you want to convert?</h2>
-          <a class="home-link" href="#/browse">Browse all tools →</a>
+          <a class="home-link" href="/browse">Browse all tools →</a>
         </div>
         <div class="home-cats">
           ${HOME_CATEGORIES.map((cat) => {
             const count = byCategory.get(cat)?.length ?? 0;
             return `
-              <a class="cat-card" data-cat="${cat}" href="#/browse/${cat}">
+              <a class="cat-card" href="/browse/${cat}">
                 <span class="cat-icon">${renderIcon(CATEGORIES[cat].icon, undefined, 22)}</span>
                 <span class="cat-name">${CATEGORIES[cat].label}s</span>
                 <span class="cat-count">${count} tools</span>
@@ -141,11 +142,6 @@ export function renderDashboard(): HTMLElement {
     }
     results.innerHTML = matches.map(resultRow).join('');
     hydrateSvgIconsAsync(results);
-    results.querySelectorAll('.search-result').forEach((row) => {
-      row.addEventListener('click', () => {
-        window.location.hash = `/tool/${(row as HTMLElement).dataset.tool}`;
-      });
-    });
     bindResultFavs(results);
   }
 
@@ -168,21 +164,8 @@ export function renderDashboard(): HTMLElement {
             `${d.from}->${d.to}`.includes(q)
           );
         });
-      if (matches[0]) window.location.hash = `/tool/${matches[0].id}`;
+      if (matches[0]) navigate(`/tool/${matches[0].id}`);
     }
-  });
-
-  el.querySelectorAll('.chip[data-quick]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      window.location.hash = `/tool/${chip.getAttribute('data-quick')}`;
-    });
-  });
-
-  const grid = el.querySelector('.home-cats');
-  grid?.querySelectorAll('.cat-card[data-cat]').forEach((card) => {
-    card.addEventListener('click', () => {
-      window.location.hash = `/browse/${card.getAttribute('data-cat')}`;
-    });
   });
 
   return el;
@@ -191,7 +174,7 @@ export function renderDashboard(): HTMLElement {
 export function resultRow(def: ConverterDef): string {
   const fav = state.isFavorite(def.id);
   return `
-    <div class="search-result" data-tool="${def.id}">
+    <a class="search-result" href="/tool/${def.id}">
       <span class="search-result-icon">${renderIcon(def.icon, def.iconColor, 18)}</span>
       <div class="search-result-info">
         <div class="search-result-name">${def.name}</div>
@@ -202,7 +185,7 @@ export function resultRow(def: ConverterDef): string {
         <span class="badge">${CATEGORIES[def.category].label}</span>
       </span>
       <button class="fav-btn ${fav ? 'fav-on' : ''}" data-fav="${def.id}" title="${fav ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
-    </div>
+    </a>
   `;
 }
 
@@ -213,7 +196,7 @@ function bindResultFavs(root: HTMLElement): void {
       const id = btn.getAttribute('data-fav')!;
       if (!state.token) {
         toast('Sign in to save favorites', 'error');
-        window.location.hash = '/auth';
+        navigate('/auth');
         return;
       }
       const isFav = state.isFavorite(id);
@@ -239,7 +222,7 @@ export function toolCard(def: ConverterDef): string {
   const multi = def.to === 'pdf-merge' ? ' ⧉' : '';
   const fav = state.isFavorite(def.id);
   return `
-    <div class="tool-card" data-tool-id="${def.id}">
+    <a class="tool-card" href="/tool/${def.id}">
       <div class="tool-card-top">
         <div class="icon">${renderIcon(def.icon, def.iconColor, 20)}</div>
         <button class="fav-btn ${fav ? 'fav-on' : ''}" data-fav="${def.id}" title="${fav ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
@@ -250,24 +233,18 @@ export function toolCard(def: ConverterDef): string {
         <span class="badge">${def.from} → ${def.to}</span>
         <span class="badge">${CATEGORIES[def.category].label}</span>
       </div>
-    </div>
+    </a>
   `;
 }
 
 export function bindToolCards(root: HTMLElement): void {
-  root.querySelectorAll('.tool-card[data-tool-id]').forEach((card) => {
-    card.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('.fav-btn')) return;
-      window.location.hash = `/tool/${card.getAttribute('data-tool-id')}`;
-    });
-  });
   root.querySelectorAll('.fav-btn[data-fav]').forEach((btn) => {
     btn.addEventListener('click', async (e) => {
       e.stopPropagation();
       const id = btn.getAttribute('data-fav')!;
       if (!state.token) {
         toast('Sign in to save favorites', 'error');
-        window.location.hash = '/auth';
+        navigate('/auth');
         return;
       }
       const isFav = state.isFavorite(id);

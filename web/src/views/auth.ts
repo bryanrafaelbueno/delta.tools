@@ -1,4 +1,5 @@
 import { api } from '../api';
+import { navigate } from '../router';
 import { state } from '../state';
 import { toast } from '../ui/toast';
 
@@ -69,7 +70,7 @@ export function renderAuth(): HTMLElement {
           : await api.register(username, password);
       state.setAuth(res.token, res.user as never);
       toast(mode === 'login' ? `Welcome back, ${username}!` : `Account created, ${username}!`, 'success');
-      window.location.hash = '/';
+      navigate('/');
     } catch (err) {
       errorEl.textContent = err instanceof Error ? err.message : 'Something went wrong';
     } finally {

@@ -2,7 +2,8 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
 import { renderSidebar, updateSidebarAuth, updateSidebarFavorites } from './ui/shell';
-import { parseHash, type Route } from './router';
+import { currentRoute, navigate, routePath, type Route } from './router';
+import { applySeo } from './seo';
 import { registerBuiltinConverters } from './converters';
 import { state } from './state';
 import { api } from './api';
@@ -29,7 +30,7 @@ function renderShell(): void {
   topbar.className = 'mobile-topbar';
   topbar.innerHTML = `
     <button class="menu-btn" id="menu-btn" aria-label="Open menu">${icon('menu')}</button>
-    <div class="mobile-logo" data-route="/">${logo()}<span>Delta.tools</span></div>
+    <a class="mobile-logo" href="/"> ${logo()}<span>Delta.tools</span></a>
     <span style="flex:1"></span>
     <button class="menu-btn" id="menu-theme" aria-label="Toggle theme">${icon('sun')}</button>
   `;
@@ -57,8 +58,9 @@ function renderShell(): void {
     backdrop.hidden = true;
   };
   topbar.querySelector('#menu-btn')!.addEventListener('click', openMenu);
-  topbar.querySelector('.mobile-logo')!.addEventListener('click', () => {
-    window.location.hash = '/';
+  topbar.querySelector('.mobile-logo')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigate('/');
   });
   topbar.querySelector('#menu-theme')!.addEventListener('click', () => {
     state.setTheme(state.theme === 'dark' ? 'light' : 'dark');
@@ -118,8 +120,27 @@ async function boot(): Promise<void> {
     updateSidebarFavorites();
   });
 
-  window.addEventListener('hashchange', render);
+  window.addEventListener('popstate', render);
+  // navigate() pushes a path and fires this; popstate covers back/forward.
+  window.addEventListener('delta:navigate', render);
+
+  // Internal <a href> links become SPA navigations (no full reload), while
+  // keeping real crawlable hrefs for search engines and middle-click.
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const anchor = (e.target as HTMLElement | null)?.closest?.('a');
+    if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+    const url = new URL(anchor.href, location.href);
+    if (url.origin !== location.origin) return;
+    e.preventDefault();
+    navigate(url.pathname + url.search + url.hash);
+  });
+
   render();
+
+  // Rewrite legacy "#/..." URLs (pre-SEO routing) to clean paths.
+  const first = currentRoute();
+  if (first.legacyHash) history.replaceState({}, '', routePath(first.route));
 
   // Chrome may restore cross-origin-isolated pages from bfcache after a
   // reload/navigation; the frozen DOM stays but event handlers are gone, so
@@ -157,12 +178,15 @@ async function boot(): Promise<void> {
   });
 
   window.addEventListener('delta:recent', ((e: CustomEvent) => {
-    window.location.hash = `/tool/recent-${e.detail}`;
+    navigate(`/tool/recent-${e.detail}`);
   }) as EventListener);
 }
 
 function render(): void {
-  const route = parseHash(window.location.hash);
+  const { route, legacyHash } = currentRoute();
+  // Someone landed on or clicked a legacy "#/..." link: normalize to a path.
+  if (legacyHash) history.replaceState({}, '', routePath(route));
+  applySeo(route);
   renderShell();
   const content = document.getElementById('content')!;
   const node = routeContent(route);
@@ -170,8 +194,8 @@ function render(): void {
 
   // highlight active nav
   const active = route.name === 'home' ? '/' : `/${route.name}`;
-  document.querySelectorAll('.nav-item[data-route]').forEach((n) => {
-    const href = (n as HTMLElement).dataset.route;
+  document.querySelectorAll('.nav-item[href]').forEach((n) => {
+    const href = n.getAttribute('href');
     let isActive: boolean;
     if (route.name === 'tools') {
       // one page with two tabs: only the matching sidebar item is highlighted

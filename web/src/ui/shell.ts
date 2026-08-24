@@ -1,3 +1,4 @@
+import { navigate } from '../router';
 import { state } from '../state';
 import { icon, logo } from './icons';
 import { registry } from '../converters/registry';
@@ -12,38 +13,38 @@ export function renderSidebar(): HTMLElement {
 
   el.innerHTML = `
     <div class="sidebar-section">
-      <div class="sidebar-logo" data-route="/">
+      <a class="sidebar-logo" href="/">
         ${logo()}
         <span>Delta.tools</span>
-      </div>
-      <div class="sidebar-search" data-route="/" title="Search">
+      </a>
+      <a class="sidebar-search" href="/" id="sidebar-search" title="Search">
         ${icon('search')}
         <span>Search</span>
         <span class="slash">/</span>
-      </div>
-      <div class="nav-item" data-route="/">${icon('home')} <span>Dashboard</span></div>
-      <div class="nav-item" data-route="/marketplace">${icon('store')} <span>Marketplace</span></div>
-      <div class="nav-item" id="nav-moderation" data-route="/moderation" style="display:${state.user?.role === 'Developer' ? '' : 'none'}"><span class="nav-icon-alert">${icon('alert')}</span> <span>Moderation</span></div>
+      </a>
+      <a class="nav-item" href="/"> ${icon('home')} <span>Dashboard</span></a>
+      <a class="nav-item" href="/marketplace">${icon('store')} <span>Marketplace</span></a>
+      <a class="nav-item" id="nav-moderation" href="/moderation" style="display:${state.user?.role === 'Developer' ? '' : 'none'}"><span class="nav-icon-alert">${icon('alert')}</span> <span>Moderation</span></a>
       <div class="nav-separator"></div>
-      <div class="nav-item" data-route="/manage">${icon('wrench')} <span>Manage plugins</span></div>
-      <div class="nav-item" data-route="/tools">${icon('star')} <span>Favorite Tools</span>
+      <a class="nav-item" href="/manage">${icon('wrench')} <span>Manage plugins</span></a>
+      <a class="nav-item" href="/tools">${icon('star')} <span>Favorite Tools</span>
         <span class="badge accent" id="favorites-count">${state.token ? favorites.length : ''}</span>
-      </div>
+      </a>
       <div id="sidebar-favorites">
         ${
           state.token
             ? favorites.length
               ? favorites
-                  .map((d) => `<div class="nav-item nested" data-tool="${d.id}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${d.name}</span></div>`)
+                  .map((d) => `<a class="nav-item nested" data-tool="${d.id}" href="/tool/${d.id}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${d.name}</span></a>`)
                   .join('')
-              : '<div class="nav-item nested muted" data-route="/tools">No favorites yet — star a tool</div>'
-            : '<div class="nav-item nested muted" data-route="/auth">Sign in to save favorites</div>'
+              : '<div class="nav-item nested muted" href="/tools">No favorites yet — star a tool</div>'
+            : '<div class="nav-item nested muted" href="/auth">Sign in to save favorites</div>'
         }
       </div>
     </div>
     <div class="sidebar-section">
       <div class="nav-item" data-action="theme">${icon('sun')} <span>Theme</span></div>
-      <div class="nav-item" data-route="/settings">${icon('settings')} <span>Settings</span></div>
+      <a class="nav-item" href="/settings">${icon('settings')} <span>Settings</span></a>
       <div class="nav-separator"></div>
       <div class="nav-profile" id="profile" data-route="${state.token ? '/profile' : '/auth'}">
         <div class="avatar" id="profile-avatar">${state.user ? state.user.username[0].toUpperCase() : '?'}</div>
@@ -55,23 +56,24 @@ export function renderSidebar(): HTMLElement {
     </div>
   `;
 
-  el.querySelectorAll('[data-route]').forEach((node) => {
-    node.addEventListener('click', () => {
-      window.location.hash = (node as HTMLElement).dataset.route!;
-      if (node.classList.contains('sidebar-search')) {
-        setTimeout(() => {
-          const input = document.getElementById('hero-search-input') as HTMLInputElement | null;
-          input?.focus();
-        }, 0);
-      }
-    });
+  // The search entry doubles as a link home; its real job is focusing the
+  // dashboard search field. preventDefault so the interceptor skips it.
+  el.querySelector('#sidebar-search')!.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigate('/');
+    setTimeout(() => {
+      const input = document.getElementById('hero-search-input') as HTMLInputElement | null;
+      input?.focus();
+    }, 0);
   });
 
   el.querySelectorAll('[data-tool]').forEach((node) => {
-    node.addEventListener('click', () => {
+    node.addEventListener('click', (e) => {
+      // Unknown ids fall back to the dashboard instead of a dead tool page.
       const tool = (node as HTMLElement).dataset.tool!;
-      const conv = registry.get(tool);
-      window.location.hash = conv ? `/tool/${tool}` : '/';
+      if (!registry.get(tool)) e.preventDefault();
+      else return;
+      navigate('/');
     });
   });
 
@@ -116,20 +118,17 @@ export function updateSidebarFavorites(): void {
   if (!list) return;
   list.innerHTML = favorites.length
     ? favorites
-        .map((d) => `<div class="nav-item nested" data-tool="${d.id}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${d.name}</span></div>`)
+        .map((d) => `<a class="nav-item nested" data-tool="${d.id}" href="/tool/${d.id}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${d.name}</span></a>`)
         .join('')
-    : '<div class="nav-item nested muted" data-route="/tools">No favorites yet — star a tool</div>';
+    : '<div class="nav-item nested muted">No favorites yet — star a tool</div>';
   hydrateSvgIconsAsync(list);
   list.querySelectorAll('[data-tool]').forEach((node) => {
-    node.addEventListener('click', () => {
+    node.addEventListener('click', (e) => {
       const tool = (node as HTMLElement).dataset.tool!;
-      const conv = registry.get(tool);
-      window.location.hash = conv ? `/tool/${tool}` : '/';
-    });
-  });
-  list.querySelectorAll('[data-route]').forEach((node) => {
-    node.addEventListener('click', () => {
-      window.location.hash = (node as HTMLElement).dataset.route!;
+      if (!registry.get(tool)) {
+        e.preventDefault();
+        navigate('/');
+      }
     });
   });
 }

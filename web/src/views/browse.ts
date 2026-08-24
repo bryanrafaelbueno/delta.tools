@@ -1,3 +1,4 @@
+import { navigate } from '../router';
 import { registry } from '../converters/registry';
 import { CATEGORIES, type Category } from '../types';
 import { bindToolCards, toolCard } from './dashboard';
@@ -20,14 +21,14 @@ export function renderBrowse(category?: string): HTMLElement {
 
   el.innerHTML = `
     <div>
-      <div class="page-title">Browse tools</div>
+      <h1 class="page-title">Browse tools</h1>
       <div class="page-sub">Every converter, sorted by type. Pick a category or search below.</div>
     </div>
     <div class="segment" id="browse-tabs" style="flex-wrap:wrap">
-      <button data-cat="all" class="${active === 'all' ? 'active' : ''}">All (${all.length})</button>
+      <a data-cat="all" href="/browse" class="${active === 'all' ? 'active' : ''}">All (${all.length})</a>
       ${VALID.map((c) => {
         const count = all.filter((d) => d.category === c).length;
-        return `<button data-cat="${c}" class="${active === c ? 'active' : ''}"><span class="tab-icon">${renderIcon(CATEGORIES[c].icon, undefined, 13)}</span> ${CATEGORIES[c].label} (${count})</button>`;
+        return `<a data-cat="${c}" href="/browse/${c}" class="${active === c ? 'active' : ''}"><span class="tab-icon">${renderIcon(CATEGORIES[c].icon, undefined, 13)}</span> ${CATEGORIES[c].label} (${count})</a>`;
       }).join('')}
     </div>
     <div class="hero-search" style="max-width:480px">
@@ -66,9 +67,14 @@ export function renderBrowse(category?: string): HTMLElement {
   }
 
   tabs.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
-    if (!btn) return;
-    window.location.hash = `/browse/${btn.dataset.cat === 'all' ? '' : btn.dataset.cat}`;
+    const tab = (e.target as HTMLElement).closest('a') as HTMLAnchorElement | null;
+    if (!tab) return;
+    // "All" has its own clean URL; category links are handled by the
+    // global interceptor — only step in for the All tab.
+    if (tab.dataset.cat === 'all') {
+      e.preventDefault();
+      navigate('/browse');
+    }
   });
 
   search.addEventListener('input', render);

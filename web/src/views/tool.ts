@@ -1,3 +1,4 @@
+import { navigate } from '../router';
 import { registry } from '../converters/registry';
 import { formatBytes } from '../converters/helpers';
 import { extOf, baseName, CATEGORIES } from '../types';
@@ -55,7 +56,7 @@ export function renderTool(id: string): HTMLElement {
   el.style.gap = '16px';
 
   if (!conv) {
-    el.innerHTML = `<div class="page-title">Tool not found</div><div class="page-sub">This tool does not exist.</div>`;
+    el.innerHTML = `<h1 class="page-title">Tool not found</h1><div class="page-sub">This tool does not exist.</div>`;
     return el;
   }
 
@@ -80,10 +81,10 @@ export function renderTool(id: string): HTMLElement {
   el.innerHTML = `
     <div>
       <div style="display:flex;align-items:center;gap:12px">
-        <div style="display:inline-flex;align-items:center;gap:8px" class="page-title"><span>${renderIcon(def.icon, def.iconColor, 22)}</span> ${def.name}</div>
+        <h1 class="page-title" style="display:inline-flex;align-items:center;gap:8px"><span>${renderIcon(def.icon, def.iconColor, 22)}</span> ${def.name} converter</h1>
         <button class="icon-btn fav-toggle ${state.isFavorite(def.id) ? 'fav-on' : ''}" id="fav-toggle" title="${state.isFavorite(def.id) ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
       </div>
-      <div class="page-sub">${def.description} — 100% client-side</div>
+      <div class="page-sub">${def.description} — free, private and 100% client-side. Your ${def.from.toUpperCase()} file is converted on your device and never uploaded.</div>
     </div>
     <div class="panel">
       <div class="dropzone" id="dropzone">
@@ -123,7 +124,7 @@ export function renderTool(id: string): HTMLElement {
   favBtn?.addEventListener('click', async () => {
     if (!state.token) {
       toast('Sign in to save favorites', 'error');
-      window.location.hash = '/auth';
+      navigate('/auth');
       return;
     }
     const isFav = state.isFavorite(def.id);

@@ -3,6 +3,7 @@ import { pluginStore } from '../plugins/store';
 import { pluginManager } from '../plugins/manager';
 import type { MarketplacePlugin } from '../types';
 import { toast } from '../ui/toast';
+import { navigate } from '../router';
 import { state } from '../state';
 import { openIconPicker, type PickedIcon } from '../ui/iconpicker';
 import { renderIcon, hydrateSvgIconsAsync } from '../ui/icon-render';
@@ -17,7 +18,7 @@ export function renderMarketplace(): HTMLElement {
 
   el.innerHTML = `
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 0 8px">
-      <div class="page-title">Marketplace</div>
+      <h1 class="page-title">Marketplace</h1>
       <div class="page-sub">Community-made converters, installed in one click. Every plugin runs sandboxed in your browser.</div>
     </div>
     <div class="panel" style="align-items:center;">
@@ -36,7 +37,7 @@ export function renderMarketplace(): HTMLElement {
 
   el.querySelector('#btn-publish')!.addEventListener('click', () => {
     if (!state.token) {
-      window.location.hash = '/auth';
+      navigate('/auth');
       return;
     }
     publishModal();
@@ -78,7 +79,7 @@ export function renderMarketplace(): HTMLElement {
       hydrateSvgIconsAsync(grid);
       grid.querySelectorAll('[data-open-plugin]').forEach((card) => {
         card.addEventListener('click', () => {
-          window.location.hash = `/plugin/${card.getAttribute('data-open-plugin')}`;
+          navigate(`/plugin/${card.getAttribute('data-open-plugin')}`);
         });
       });
     })
@@ -302,8 +303,8 @@ function publishModal(): void {
       await api.publishPlugin(manifest);
       toast('Plugin submitted to moderation!', 'success');
       overlay.remove();
-      window.location.hash = '/settings';
-      setTimeout(() => (window.location.hash = '/marketplace'), 30);
+      navigate('/settings');
+      setTimeout(() => (navigate('/marketplace')), 30);
     } catch (err) {
       toast(err instanceof Error ? err.message : 'Publish failed', 'error');
     }

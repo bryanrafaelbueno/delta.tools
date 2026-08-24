@@ -1,0 +1,1222 @@
+{
+  "generatedAt": "2026-08-24T02:41:56.918Z",
+  "siteName": "Delta.tools",
+  "categories": [
+    {
+      "id": "archive",
+      "label": "Archive"
+    },
+    {
+      "id": "audio",
+      "label": "Audio"
+    },
+    {
+      "id": "document",
+      "label": "Document"
+    },
+    {
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "id": "video",
+      "label": "Video"
+    }
+  ],
+  "tools": [
+    {
+      "id": "arc-gz-tar",
+      "name": "GZ to TAR",
+      "description": "Convert GZ archive to TAR",
+      "category": "archive",
+      "from": "gz",
+      "to": "tar",
+      "seoTitle": "GZ to TAR — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert GZ archive to TAR. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "arc-gz-txt",
+      "name": "GZ to TXT",
+      "description": "Decompress a .gz file to text",
+      "category": "archive",
+      "from": "gz",
+      "to": "txt",
+      "seoTitle": "GZ to TXT — Free Online Converter | Delta.tools",
+      "seoDescription": "Decompress a .gz file to text. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "arc-gz-zip",
+      "name": "GZ to ZIP",
+      "description": "Convert GZ archive to ZIP",
+      "category": "archive",
+      "from": "gz",
+      "to": "zip",
+      "seoTitle": "GZ to ZIP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert GZ archive to ZIP. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "arc-tar-gz",
+      "name": "TAR to GZ",
+      "description": "Convert TAR archive to GZ",
+      "category": "archive",
+      "from": "tar",
+      "to": "gz",
+      "seoTitle": "TAR to GZ — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert TAR archive to GZ. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "arc-tar-zip",
+      "name": "TAR to ZIP",
+      "description": "Convert TAR archive to ZIP",
+      "category": "archive",
+      "from": "tar",
+      "to": "zip",
+      "seoTitle": "TAR to ZIP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert TAR archive to ZIP. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "arc-txt-gz",
+      "name": "TXT to GZ",
+      "description": "Compress a text file to .gz",
+      "category": "archive",
+      "from": "txt",
+      "to": "gz",
+      "seoTitle": "TXT to GZ — Free Online Converter | Delta.tools",
+      "seoDescription": "Compress a text file to .gz. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "arc-zip-gz",
+      "name": "ZIP to GZ",
+      "description": "Convert ZIP archive to GZ",
+      "category": "archive",
+      "from": "zip",
+      "to": "gz",
+      "seoTitle": "ZIP to GZ — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert ZIP archive to GZ. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "arc-zip-tar",
+      "name": "ZIP to TAR",
+      "description": "Convert ZIP archive to TAR",
+      "category": "archive",
+      "from": "zip",
+      "to": "tar",
+      "seoTitle": "ZIP to TAR — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert ZIP archive to TAR. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-aac-flac",
+      "name": "AAC to FLAC",
+      "description": "Convert AAC audio to FLAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "aac",
+      "to": "flac",
+      "seoTitle": "AAC to FLAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AAC audio to FLAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-aac-m4a",
+      "name": "AAC to M4A",
+      "description": "Convert AAC audio to M4A with ffmpeg.wasm",
+      "category": "audio",
+      "from": "aac",
+      "to": "m4a",
+      "seoTitle": "AAC to M4A — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AAC audio to M4A with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-aac-mp3",
+      "name": "AAC to MP3",
+      "description": "Convert AAC audio to MP3 with ffmpeg.wasm",
+      "category": "audio",
+      "from": "aac",
+      "to": "mp3",
+      "seoTitle": "AAC to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AAC audio to MP3 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-aac-ogg",
+      "name": "AAC to OGG",
+      "description": "Convert AAC audio to OGG with ffmpeg.wasm",
+      "category": "audio",
+      "from": "aac",
+      "to": "ogg",
+      "seoTitle": "AAC to OGG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AAC audio to OGG with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-aac-opus",
+      "name": "AAC to OPUS",
+      "description": "Convert AAC audio to OPUS with ffmpeg.wasm",
+      "category": "audio",
+      "from": "aac",
+      "to": "opus",
+      "seoTitle": "AAC to OPUS — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AAC audio to OPUS with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-aac-wav",
+      "name": "AAC to WAV",
+      "description": "Convert AAC audio to WAV with ffmpeg.wasm",
+      "category": "audio",
+      "from": "aac",
+      "to": "wav",
+      "seoTitle": "AAC to WAV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AAC audio to WAV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-flac-aac",
+      "name": "FLAC to AAC",
+      "description": "Convert FLAC audio to AAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "flac",
+      "to": "aac",
+      "seoTitle": "FLAC to AAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert FLAC audio to AAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-flac-m4a",
+      "name": "FLAC to M4A",
+      "description": "Convert FLAC audio to M4A with ffmpeg.wasm",
+      "category": "audio",
+      "from": "flac",
+      "to": "m4a",
+      "seoTitle": "FLAC to M4A — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert FLAC audio to M4A with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-flac-mp3",
+      "name": "FLAC to MP3",
+      "description": "Convert FLAC audio to MP3 with ffmpeg.wasm",
+      "category": "audio",
+      "from": "flac",
+      "to": "mp3",
+      "seoTitle": "FLAC to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert FLAC audio to MP3 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-flac-ogg",
+      "name": "FLAC to OGG",
+      "description": "Convert FLAC audio to OGG with ffmpeg.wasm",
+      "category": "audio",
+      "from": "flac",
+      "to": "ogg",
+      "seoTitle": "FLAC to OGG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert FLAC audio to OGG with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-flac-opus",
+      "name": "FLAC to OPUS",
+      "description": "Convert FLAC audio to OPUS with ffmpeg.wasm",
+      "category": "audio",
+      "from": "flac",
+      "to": "opus",
+      "seoTitle": "FLAC to OPUS — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert FLAC audio to OPUS with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-flac-wav",
+      "name": "FLAC to WAV",
+      "description": "Convert FLAC audio to WAV with ffmpeg.wasm",
+      "category": "audio",
+      "from": "flac",
+      "to": "wav",
+      "seoTitle": "FLAC to WAV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert FLAC audio to WAV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-m4a-aac",
+      "name": "M4A to AAC",
+      "description": "Convert M4A audio to AAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "m4a",
+      "to": "aac",
+      "seoTitle": "M4A to AAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert M4A audio to AAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-m4a-flac",
+      "name": "M4A to FLAC",
+      "description": "Convert M4A audio to FLAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "m4a",
+      "to": "flac",
+      "seoTitle": "M4A to FLAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert M4A audio to FLAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-m4a-mp3",
+      "name": "M4A to MP3",
+      "description": "Convert M4A audio to MP3 with ffmpeg.wasm",
+      "category": "audio",
+      "from": "m4a",
+      "to": "mp3",
+      "seoTitle": "M4A to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert M4A audio to MP3 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-m4a-ogg",
+      "name": "M4A to OGG",
+      "description": "Convert M4A audio to OGG with ffmpeg.wasm",
+      "category": "audio",
+      "from": "m4a",
+      "to": "ogg",
+      "seoTitle": "M4A to OGG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert M4A audio to OGG with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-m4a-opus",
+      "name": "M4A to OPUS",
+      "description": "Convert M4A audio to OPUS with ffmpeg.wasm",
+      "category": "audio",
+      "from": "m4a",
+      "to": "opus",
+      "seoTitle": "M4A to OPUS — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert M4A audio to OPUS with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-m4a-wav",
+      "name": "M4A to WAV",
+      "description": "Convert M4A audio to WAV with ffmpeg.wasm",
+      "category": "audio",
+      "from": "m4a",
+      "to": "wav",
+      "seoTitle": "M4A to WAV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert M4A audio to WAV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-mp3-aac",
+      "name": "MP3 to AAC",
+      "description": "Convert MP3 audio to AAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "mp3",
+      "to": "aac",
+      "seoTitle": "MP3 to AAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP3 audio to AAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-mp3-flac",
+      "name": "MP3 to FLAC",
+      "description": "Convert MP3 audio to FLAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "mp3",
+      "to": "flac",
+      "seoTitle": "MP3 to FLAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP3 audio to FLAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-mp3-m4a",
+      "name": "MP3 to M4A",
+      "description": "Convert MP3 audio to M4A with ffmpeg.wasm",
+      "category": "audio",
+      "from": "mp3",
+      "to": "m4a",
+      "seoTitle": "MP3 to M4A — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP3 audio to M4A with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-mp3-ogg",
+      "name": "MP3 to OGG",
+      "description": "Convert MP3 audio to OGG with ffmpeg.wasm",
+      "category": "audio",
+      "from": "mp3",
+      "to": "ogg",
+      "seoTitle": "MP3 to OGG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP3 audio to OGG with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-mp3-opus",
+      "name": "MP3 to OPUS",
+      "description": "Convert MP3 audio to OPUS with ffmpeg.wasm",
+      "category": "audio",
+      "from": "mp3",
+      "to": "opus",
+      "seoTitle": "MP3 to OPUS — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP3 audio to OPUS with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-mp3-wav",
+      "name": "MP3 to WAV",
+      "description": "Convert MP3 audio to WAV with ffmpeg.wasm",
+      "category": "audio",
+      "from": "mp3",
+      "to": "wav",
+      "seoTitle": "MP3 to WAV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP3 audio to WAV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-ogg-aac",
+      "name": "OGG to AAC",
+      "description": "Convert OGG audio to AAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "ogg",
+      "to": "aac",
+      "seoTitle": "OGG to AAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OGG audio to AAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-ogg-flac",
+      "name": "OGG to FLAC",
+      "description": "Convert OGG audio to FLAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "ogg",
+      "to": "flac",
+      "seoTitle": "OGG to FLAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OGG audio to FLAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-ogg-m4a",
+      "name": "OGG to M4A",
+      "description": "Convert OGG audio to M4A with ffmpeg.wasm",
+      "category": "audio",
+      "from": "ogg",
+      "to": "m4a",
+      "seoTitle": "OGG to M4A — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OGG audio to M4A with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-ogg-mp3",
+      "name": "OGG to MP3",
+      "description": "Convert OGG audio to MP3 with ffmpeg.wasm",
+      "category": "audio",
+      "from": "ogg",
+      "to": "mp3",
+      "seoTitle": "OGG to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OGG audio to MP3 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-ogg-opus",
+      "name": "OGG to OPUS",
+      "description": "Convert OGG audio to OPUS with ffmpeg.wasm",
+      "category": "audio",
+      "from": "ogg",
+      "to": "opus",
+      "seoTitle": "OGG to OPUS — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OGG audio to OPUS with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-ogg-wav",
+      "name": "OGG to WAV",
+      "description": "Convert OGG audio to WAV with ffmpeg.wasm",
+      "category": "audio",
+      "from": "ogg",
+      "to": "wav",
+      "seoTitle": "OGG to WAV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OGG audio to WAV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-opus-aac",
+      "name": "OPUS to AAC",
+      "description": "Convert OPUS audio to AAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "opus",
+      "to": "aac",
+      "seoTitle": "OPUS to AAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OPUS audio to AAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-opus-flac",
+      "name": "OPUS to FLAC",
+      "description": "Convert OPUS audio to FLAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "opus",
+      "to": "flac",
+      "seoTitle": "OPUS to FLAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OPUS audio to FLAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-opus-m4a",
+      "name": "OPUS to M4A",
+      "description": "Convert OPUS audio to M4A with ffmpeg.wasm",
+      "category": "audio",
+      "from": "opus",
+      "to": "m4a",
+      "seoTitle": "OPUS to M4A — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OPUS audio to M4A with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-opus-mp3",
+      "name": "OPUS to MP3",
+      "description": "Convert OPUS audio to MP3 with ffmpeg.wasm",
+      "category": "audio",
+      "from": "opus",
+      "to": "mp3",
+      "seoTitle": "OPUS to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OPUS audio to MP3 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-opus-ogg",
+      "name": "OPUS to OGG",
+      "description": "Convert OPUS audio to OGG with ffmpeg.wasm",
+      "category": "audio",
+      "from": "opus",
+      "to": "ogg",
+      "seoTitle": "OPUS to OGG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OPUS audio to OGG with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-opus-wav",
+      "name": "OPUS to WAV",
+      "description": "Convert OPUS audio to WAV with ffmpeg.wasm",
+      "category": "audio",
+      "from": "opus",
+      "to": "wav",
+      "seoTitle": "OPUS to WAV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert OPUS audio to WAV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-wav-aac",
+      "name": "WAV to AAC",
+      "description": "Convert WAV audio to AAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "wav",
+      "to": "aac",
+      "seoTitle": "WAV to AAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WAV audio to AAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-wav-flac",
+      "name": "WAV to FLAC",
+      "description": "Convert WAV audio to FLAC with ffmpeg.wasm",
+      "category": "audio",
+      "from": "wav",
+      "to": "flac",
+      "seoTitle": "WAV to FLAC — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WAV audio to FLAC with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-wav-m4a",
+      "name": "WAV to M4A",
+      "description": "Convert WAV audio to M4A with ffmpeg.wasm",
+      "category": "audio",
+      "from": "wav",
+      "to": "m4a",
+      "seoTitle": "WAV to M4A — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WAV audio to M4A with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-wav-mp3",
+      "name": "WAV to MP3",
+      "description": "Convert WAV audio to MP3 with ffmpeg.wasm",
+      "category": "audio",
+      "from": "wav",
+      "to": "mp3",
+      "seoTitle": "WAV to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WAV audio to MP3 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-wav-ogg",
+      "name": "WAV to OGG",
+      "description": "Convert WAV audio to OGG with ffmpeg.wasm",
+      "category": "audio",
+      "from": "wav",
+      "to": "ogg",
+      "seoTitle": "WAV to OGG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WAV audio to OGG with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "aud-wav-opus",
+      "name": "WAV to OPUS",
+      "description": "Convert WAV audio to OPUS with ffmpeg.wasm",
+      "category": "audio",
+      "from": "wav",
+      "to": "opus",
+      "seoTitle": "WAV to OPUS — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WAV audio to OPUS with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-avif-jpeg",
+      "name": "AVIF to JPEG",
+      "description": "Convert AVIF to JPEG right in your browser",
+      "category": "image",
+      "from": "avif",
+      "to": "jpeg",
+      "seoTitle": "AVIF to JPEG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVIF to JPEG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-avif-jpg",
+      "name": "AVIF to JPG",
+      "description": "Convert AVIF to JPG right in your browser",
+      "category": "image",
+      "from": "avif",
+      "to": "jpg",
+      "seoTitle": "AVIF to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVIF to JPG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-avif-png",
+      "name": "AVIF to PNG",
+      "description": "Convert AVIF to PNG right in your browser",
+      "category": "image",
+      "from": "avif",
+      "to": "png",
+      "seoTitle": "AVIF to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVIF to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-avif-webp",
+      "name": "AVIF to WEBP",
+      "description": "Convert AVIF to WEBP right in your browser",
+      "category": "image",
+      "from": "avif",
+      "to": "webp",
+      "seoTitle": "AVIF to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVIF to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-bmp-jpeg",
+      "name": "BMP to JPEG",
+      "description": "Convert BMP to JPEG right in your browser",
+      "category": "image",
+      "from": "bmp",
+      "to": "jpeg",
+      "seoTitle": "BMP to JPEG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert BMP to JPEG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-bmp-jpg",
+      "name": "BMP to JPG",
+      "description": "Convert BMP to JPG right in your browser",
+      "category": "image",
+      "from": "bmp",
+      "to": "jpg",
+      "seoTitle": "BMP to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert BMP to JPG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-bmp-png",
+      "name": "BMP to PNG",
+      "description": "Convert BMP to PNG right in your browser",
+      "category": "image",
+      "from": "bmp",
+      "to": "png",
+      "seoTitle": "BMP to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert BMP to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-bmp-webp",
+      "name": "BMP to WEBP",
+      "description": "Convert BMP to WEBP right in your browser",
+      "category": "image",
+      "from": "bmp",
+      "to": "webp",
+      "seoTitle": "BMP to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert BMP to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-gif-jpeg",
+      "name": "GIF to JPEG",
+      "description": "Convert GIF to JPEG right in your browser",
+      "category": "image",
+      "from": "gif",
+      "to": "jpeg",
+      "seoTitle": "GIF to JPEG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert GIF to JPEG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-gif-jpg",
+      "name": "GIF to JPG",
+      "description": "Convert GIF to JPG right in your browser",
+      "category": "image",
+      "from": "gif",
+      "to": "jpg",
+      "seoTitle": "GIF to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert GIF to JPG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-gif-png",
+      "name": "GIF to PNG",
+      "description": "Convert GIF to PNG right in your browser",
+      "category": "image",
+      "from": "gif",
+      "to": "png",
+      "seoTitle": "GIF to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert GIF to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-gif-webp",
+      "name": "GIF to WEBP",
+      "description": "Convert GIF to WEBP right in your browser",
+      "category": "image",
+      "from": "gif",
+      "to": "webp",
+      "seoTitle": "GIF to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert GIF to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-heic-jpg",
+      "name": "HEIC to JPG",
+      "description": "Convert HEIC (iPhone photo) to JPG with libheif.wasm",
+      "category": "image",
+      "from": "heic",
+      "to": "jpg",
+      "seoTitle": "HEIC to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert HEIC (iPhone photo) to JPG with libheif.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-heic-png",
+      "name": "HEIC to PNG",
+      "description": "Convert HEIC (iPhone photo) to PNG with libheif.wasm",
+      "category": "image",
+      "from": "heic",
+      "to": "png",
+      "seoTitle": "HEIC to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert HEIC (iPhone photo) to PNG with libheif.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-heic-webp",
+      "name": "HEIC to WEBP",
+      "description": "Convert HEIC (iPhone photo) to WEBP with libheif.wasm",
+      "category": "image",
+      "from": "heic",
+      "to": "webp",
+      "seoTitle": "HEIC to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert HEIC (iPhone photo) to WEBP with libheif.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-ico-jpeg",
+      "name": "ICO to JPEG",
+      "description": "Convert ICO to JPEG right in your browser",
+      "category": "image",
+      "from": "ico",
+      "to": "jpeg",
+      "seoTitle": "ICO to JPEG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert ICO to JPEG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-ico-jpg",
+      "name": "ICO to JPG",
+      "description": "Convert ICO to JPG right in your browser",
+      "category": "image",
+      "from": "ico",
+      "to": "jpg",
+      "seoTitle": "ICO to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert ICO to JPG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-ico-png",
+      "name": "ICO to PNG",
+      "description": "Convert ICO to PNG right in your browser",
+      "category": "image",
+      "from": "ico",
+      "to": "png",
+      "seoTitle": "ICO to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert ICO to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-ico-webp",
+      "name": "ICO to WEBP",
+      "description": "Convert ICO to WEBP right in your browser",
+      "category": "image",
+      "from": "ico",
+      "to": "webp",
+      "seoTitle": "ICO to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert ICO to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-jpeg-png",
+      "name": "JPEG to PNG",
+      "description": "Convert JPEG to PNG right in your browser",
+      "category": "image",
+      "from": "jpeg",
+      "to": "png",
+      "seoTitle": "JPEG to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert JPEG to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-jpeg-webp",
+      "name": "JPEG to WEBP",
+      "description": "Convert JPEG to WEBP right in your browser",
+      "category": "image",
+      "from": "jpeg",
+      "to": "webp",
+      "seoTitle": "JPEG to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert JPEG to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-jpg-png",
+      "name": "JPG to PNG",
+      "description": "Convert JPG to PNG right in your browser",
+      "category": "image",
+      "from": "jpg",
+      "to": "png",
+      "seoTitle": "JPG to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert JPG to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-jpg-webp",
+      "name": "JPG to WEBP",
+      "description": "Convert JPG to WEBP right in your browser",
+      "category": "image",
+      "from": "jpg",
+      "to": "webp",
+      "seoTitle": "JPG to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert JPG to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-pdf",
+      "name": "Image to PDF",
+      "description": "Combine images into a single PDF",
+      "category": "document",
+      "from": "png",
+      "to": "pdf",
+      "seoTitle": "Image to PDF — Free Online Converter | Delta.tools",
+      "seoDescription": "Combine images into a single PDF. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-png-jpeg",
+      "name": "PNG to JPEG",
+      "description": "Convert PNG to JPEG right in your browser",
+      "category": "image",
+      "from": "png",
+      "to": "jpeg",
+      "seoTitle": "PNG to JPEG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert PNG to JPEG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-png-jpg",
+      "name": "PNG to JPG",
+      "description": "Convert PNG to JPG right in your browser",
+      "category": "image",
+      "from": "png",
+      "to": "jpg",
+      "seoTitle": "PNG to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert PNG to JPG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-png-webp",
+      "name": "PNG to WEBP",
+      "description": "Convert PNG to WEBP right in your browser",
+      "category": "image",
+      "from": "png",
+      "to": "webp",
+      "seoTitle": "PNG to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert PNG to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-webp-jpeg",
+      "name": "WEBP to JPEG",
+      "description": "Convert WEBP to JPEG right in your browser",
+      "category": "image",
+      "from": "webp",
+      "to": "jpeg",
+      "seoTitle": "WEBP to JPEG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WEBP to JPEG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-webp-jpg",
+      "name": "WEBP to JPG",
+      "description": "Convert WEBP to JPG right in your browser",
+      "category": "image",
+      "from": "webp",
+      "to": "jpg",
+      "seoTitle": "WEBP to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WEBP to JPG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-webp-png",
+      "name": "WEBP to PNG",
+      "description": "Convert WEBP to PNG right in your browser",
+      "category": "image",
+      "from": "webp",
+      "to": "png",
+      "seoTitle": "WEBP to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert WEBP to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "pdf-compress",
+      "name": "Compress PDF",
+      "description": "Reduce PDF file size",
+      "category": "document",
+      "from": "pdf",
+      "to": "pdf-compress",
+      "seoTitle": "Compress PDF — Free Online Converter | Delta.tools",
+      "seoDescription": "Reduce PDF file size. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "pdf-img-jpg",
+      "name": "PDF to JPG",
+      "description": "Render every PDF page as a JPG image",
+      "category": "document",
+      "from": "pdf",
+      "to": "jpg",
+      "seoTitle": "PDF to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Render every PDF page as a JPG image. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "pdf-img-png",
+      "name": "PDF to PNG",
+      "description": "Render every PDF page as a PNG image",
+      "category": "document",
+      "from": "pdf",
+      "to": "png",
+      "seoTitle": "PDF to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Render every PDF page as a PNG image. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "pdf-merge",
+      "name": "Merge PDFs",
+      "description": "Combine multiple PDF files into one",
+      "category": "document",
+      "from": "pdf",
+      "to": "pdf-merge",
+      "seoTitle": "Merge PDFs — Free Online Converter | Delta.tools",
+      "seoDescription": "Combine multiple PDF files into one. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-aud-aac",
+      "name": "Repair AAC for modern players",
+      "description": "Re-encode old AAC audio to MP3 so it plays on any new device",
+      "category": "audio",
+      "from": "aac",
+      "to": "mp3",
+      "seoTitle": "Repair AAC for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old AAC audio to MP3 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-aud-flac",
+      "name": "Repair FLAC for modern players",
+      "description": "Re-encode old FLAC audio to MP3 so it plays on any new device",
+      "category": "audio",
+      "from": "flac",
+      "to": "mp3",
+      "seoTitle": "Repair FLAC for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old FLAC audio to MP3 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-aud-m4a",
+      "name": "Repair M4A for modern players",
+      "description": "Re-encode old M4A audio to MP3 so it plays on any new device",
+      "category": "audio",
+      "from": "m4a",
+      "to": "mp3",
+      "seoTitle": "Repair M4A for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old M4A audio to MP3 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-aud-mp3",
+      "name": "Repair MP3 for modern players",
+      "description": "Re-encode old MP3 audio to MP3 so it plays on any new device",
+      "category": "audio",
+      "from": "mp3",
+      "to": "mp3",
+      "seoTitle": "Repair MP3 for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old MP3 audio to MP3 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-aud-ogg",
+      "name": "Repair OGG for modern players",
+      "description": "Re-encode old OGG audio to MP3 so it plays on any new device",
+      "category": "audio",
+      "from": "ogg",
+      "to": "mp3",
+      "seoTitle": "Repair OGG for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old OGG audio to MP3 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-aud-opus",
+      "name": "Repair OPUS for modern players",
+      "description": "Re-encode old OPUS audio to MP3 so it plays on any new device",
+      "category": "audio",
+      "from": "opus",
+      "to": "mp3",
+      "seoTitle": "Repair OPUS for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old OPUS audio to MP3 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-aud-wav",
+      "name": "Repair WAV for modern players",
+      "description": "Re-encode old WAV audio to MP3 so it plays on any new device",
+      "category": "audio",
+      "from": "wav",
+      "to": "mp3",
+      "seoTitle": "Repair WAV for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old WAV audio to MP3 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-vid-avi",
+      "name": "Repair AVI for modern players",
+      "description": "Re-encode old AVI video to H.264/AAC MP4 so it plays on any new device",
+      "category": "video",
+      "from": "avi",
+      "to": "mp4",
+      "seoTitle": "Repair AVI for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old AVI video to H.264/AAC MP4 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-vid-mkv",
+      "name": "Repair MKV for modern players",
+      "description": "Re-encode old MKV video to H.264/AAC MP4 so it plays on any new device",
+      "category": "video",
+      "from": "mkv",
+      "to": "mp4",
+      "seoTitle": "Repair MKV for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old MKV video to H.264/AAC MP4 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-vid-mov",
+      "name": "Repair MOV for modern players",
+      "description": "Re-encode old MOV video to H.264/AAC MP4 so it plays on any new device",
+      "category": "video",
+      "from": "mov",
+      "to": "mp4",
+      "seoTitle": "Repair MOV for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old MOV video to H.264/AAC MP4 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "repair-vid-mp4",
+      "name": "Repair MP4 for modern players",
+      "description": "Re-encode old MP4 video to H.264/AAC MP4 so it plays on any new device",
+      "category": "video",
+      "from": "mp4",
+      "to": "mp4",
+      "seoTitle": "Repair MP4 for modern players — Free Online Converter | Delta.tools",
+      "seoDescription": "Re-encode old MP4 video to H.264/AAC MP4 so it plays on any new device. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "txt-base64-decode",
+      "name": "Base64 Decode",
+      "description": "Decode base64 to text (or a binary file when the result is not text)",
+      "category": "text",
+      "from": "txt",
+      "to": "bin",
+      "seoTitle": "Base64 Decode — Free Online Converter | Delta.tools",
+      "seoDescription": "Decode base64 to text (or a binary file when the result is not text). Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "txt-csv-json",
+      "name": "CSV to JSON",
+      "description": "Convert a CSV table to JSON",
+      "category": "text",
+      "from": "csv",
+      "to": "json",
+      "seoTitle": "CSV to JSON — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert a CSV table to JSON. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "txt-json-csv",
+      "name": "JSON to CSV",
+      "description": "Convert a JSON array to CSV",
+      "category": "text",
+      "from": "json",
+      "to": "csv",
+      "seoTitle": "JSON to CSV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert a JSON array to CSV. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "txt-json-pretty",
+      "name": "Pretty JSON",
+      "description": "Format and beautify JSON text",
+      "category": "text",
+      "from": "json",
+      "to": "json",
+      "seoTitle": "Pretty JSON — Free Online Converter | Delta.tools",
+      "seoDescription": "Format and beautify JSON text. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-avi-gif",
+      "name": "AVI to GIF",
+      "description": "Convert AVI video to animated GIF",
+      "category": "video",
+      "from": "avi",
+      "to": "gif",
+      "seoTitle": "AVI to GIF — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVI video to animated GIF. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-avi-mkv",
+      "name": "AVI to MKV",
+      "description": "Convert AVI video to MKV with ffmpeg.wasm",
+      "category": "video",
+      "from": "avi",
+      "to": "mkv",
+      "seoTitle": "AVI to MKV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVI video to MKV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-avi-mov",
+      "name": "AVI to MOV",
+      "description": "Convert AVI video to MOV with ffmpeg.wasm",
+      "category": "video",
+      "from": "avi",
+      "to": "mov",
+      "seoTitle": "AVI to MOV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVI video to MOV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-avi-mp3",
+      "name": "AVI to MP3",
+      "description": "Extract audio from AVI as MP3",
+      "category": "audio",
+      "from": "avi",
+      "to": "mp3",
+      "seoTitle": "AVI to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Extract audio from AVI as MP3. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-avi-mp4",
+      "name": "AVI to MP4",
+      "description": "Convert AVI video to MP4 with ffmpeg.wasm",
+      "category": "video",
+      "from": "avi",
+      "to": "mp4",
+      "seoTitle": "AVI to MP4 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert AVI video to MP4 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mkv-avi",
+      "name": "MKV to AVI",
+      "description": "Convert MKV video to AVI with ffmpeg.wasm",
+      "category": "video",
+      "from": "mkv",
+      "to": "avi",
+      "seoTitle": "MKV to AVI — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MKV video to AVI with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mkv-gif",
+      "name": "MKV to GIF",
+      "description": "Convert MKV video to animated GIF",
+      "category": "video",
+      "from": "mkv",
+      "to": "gif",
+      "seoTitle": "MKV to GIF — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MKV video to animated GIF. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mkv-mov",
+      "name": "MKV to MOV",
+      "description": "Convert MKV video to MOV with ffmpeg.wasm",
+      "category": "video",
+      "from": "mkv",
+      "to": "mov",
+      "seoTitle": "MKV to MOV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MKV video to MOV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mkv-mp3",
+      "name": "MKV to MP3",
+      "description": "Extract audio from MKV as MP3",
+      "category": "audio",
+      "from": "mkv",
+      "to": "mp3",
+      "seoTitle": "MKV to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Extract audio from MKV as MP3. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mkv-mp4",
+      "name": "MKV to MP4",
+      "description": "Convert MKV video to MP4 with ffmpeg.wasm",
+      "category": "video",
+      "from": "mkv",
+      "to": "mp4",
+      "seoTitle": "MKV to MP4 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MKV video to MP4 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mov-avi",
+      "name": "MOV to AVI",
+      "description": "Convert MOV video to AVI with ffmpeg.wasm",
+      "category": "video",
+      "from": "mov",
+      "to": "avi",
+      "seoTitle": "MOV to AVI — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MOV video to AVI with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mov-gif",
+      "name": "MOV to GIF",
+      "description": "Convert MOV video to animated GIF",
+      "category": "video",
+      "from": "mov",
+      "to": "gif",
+      "seoTitle": "MOV to GIF — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MOV video to animated GIF. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mov-mkv",
+      "name": "MOV to MKV",
+      "description": "Convert MOV video to MKV with ffmpeg.wasm",
+      "category": "video",
+      "from": "mov",
+      "to": "mkv",
+      "seoTitle": "MOV to MKV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MOV video to MKV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mov-mp3",
+      "name": "MOV to MP3",
+      "description": "Extract audio from MOV as MP3",
+      "category": "audio",
+      "from": "mov",
+      "to": "mp3",
+      "seoTitle": "MOV to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Extract audio from MOV as MP3. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mov-mp4",
+      "name": "MOV to MP4",
+      "description": "Convert MOV video to MP4 with ffmpeg.wasm",
+      "category": "video",
+      "from": "mov",
+      "to": "mp4",
+      "seoTitle": "MOV to MP4 — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MOV video to MP4 with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mp4-avi",
+      "name": "MP4 to AVI",
+      "description": "Convert MP4 video to AVI with ffmpeg.wasm",
+      "category": "video",
+      "from": "mp4",
+      "to": "avi",
+      "seoTitle": "MP4 to AVI — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP4 video to AVI with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mp4-gif",
+      "name": "MP4 to GIF",
+      "description": "Convert MP4 video to animated GIF",
+      "category": "video",
+      "from": "mp4",
+      "to": "gif",
+      "seoTitle": "MP4 to GIF — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP4 video to animated GIF. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mp4-mkv",
+      "name": "MP4 to MKV",
+      "description": "Convert MP4 video to MKV with ffmpeg.wasm",
+      "category": "video",
+      "from": "mp4",
+      "to": "mkv",
+      "seoTitle": "MP4 to MKV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP4 video to MKV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mp4-mov",
+      "name": "MP4 to MOV",
+      "description": "Convert MP4 video to MOV with ffmpeg.wasm",
+      "category": "video",
+      "from": "mp4",
+      "to": "mov",
+      "seoTitle": "MP4 to MOV — Free Online Converter | Delta.tools",
+      "seoDescription": "Convert MP4 video to MOV with ffmpeg.wasm. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "vid-mp4-mp3",
+      "name": "MP4 to MP3",
+      "description": "Extract audio from MP4 as MP3",
+      "category": "audio",
+      "from": "mp4",
+      "to": "mp3",
+      "seoTitle": "MP4 to MP3 — Free Online Converter | Delta.tools",
+      "seoDescription": "Extract audio from MP4 as MP3. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    }
+  ]
+}

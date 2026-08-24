@@ -1,3 +1,4 @@
+import { navigate } from '../router';
 import { state } from '../state';
 import { toast } from '../ui/toast';
 
@@ -16,7 +17,7 @@ export function renderProfile(): HTMLElement {
         <button class="btn btn-primary" id="go-auth">Go to sign in</button>
       </div>
     `;
-    el.querySelector('#go-auth')!.addEventListener('click', () => (window.location.hash = '/auth'));
+    el.querySelector('#go-auth')!.addEventListener('click', () => (navigate('/auth')));
     return el;
   }
 
@@ -55,7 +56,7 @@ export function renderProfile(): HTMLElement {
   el.querySelector('#btn-signout')!.addEventListener('click', () => {
     state.setAuth(null, null);
     toast('Signed out', 'success');
-    window.location.hash = '/';
+    navigate('/');
   });
 
   return el;

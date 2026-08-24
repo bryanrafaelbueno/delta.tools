@@ -11,9 +11,7 @@ export type Route =
   | { name: 'recent'; id: string }
   | { name: 'browse'; category?: string };
 
-export function parseHash(hash: string): Route {
-  const path = hash.replace(/^#/, '');
-  const parts = path.split('/').filter(Boolean);
+function routeFromSegments(parts: string[]): Route {
   switch (parts[0]) {
     case undefined:
     case '':
@@ -36,6 +34,8 @@ export function parseHash(hash: string): Route {
       return { name: 'tool', id: parts[1] ?? '' };
     case 'plugin':
       return { name: 'plugin', id: parts[1] ?? '' };
+    case 'recent':
+      return { name: 'recent', id: parts[1] ?? '' };
     case 'browse':
       return { name: 'browse', category: parts[1] };
     default:
@@ -43,6 +43,56 @@ export function parseHash(hash: string): Route {
   }
 }
 
-export function navigate(route: string): void {
-  window.location.hash = route;
+/** Route for a hash path like "#/tool/img-png-jpg" (legacy URLs). */
+export function parseHash(hash: string): Route {
+  const path = hash.replace(/^#/, '');
+  return routeFromSegments(path.split('/').filter(Boolean));
+}
+
+/**
+ * Current route from the URL path. Falls back to the legacy "#/..." fragment
+ * so old shared links keep working; callers can then rewrite them to paths.
+ */
+export function currentRoute(loc: Location = window.location): { route: Route; legacyHash?: string } {
+  if ((loc.pathname === '/' || loc.pathname === '') && loc.hash.startsWith('#/')) {
+    return { route: parseHash(loc.hash), legacyHash: loc.hash };
+  }
+  return { route: routeFromSegments(loc.pathname.split('/').filter(Boolean)) };
+}
+
+/** Canonical path for a route, e.g. "/tool/img-png-jpg". */
+export function routePath(route: Route): string {
+  switch (route.name) {
+    case 'home':
+      return '/';
+    case 'marketplace':
+      return '/marketplace';
+    case 'tools':
+      return route.tab === 'manage' ? '/manage' : '/tools';
+    case 'settings':
+      return '/settings';
+    case 'auth':
+      return '/auth';
+    case 'profile':
+      return '/profile';
+    case 'moderation':
+      return '/moderation';
+    case 'tool':
+      return `/tool/${route.id}`;
+    case 'plugin':
+      return `/plugin/${route.id}`;
+    case 'recent':
+      return `/tool/${route.id}`;
+    case 'browse':
+      return route.category ? `/browse/${route.category}` : '/browse';
+  }
+}
+
+const NAVIGATE_EVENT = 'delta:navigate';
+
+export function navigate(path: string, replace = false): void {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (replace) history.replaceState({}, '', clean);
+  else history.pushState({}, '', clean);
+  window.dispatchEvent(new CustomEvent(NAVIGATE_EVENT));
 }

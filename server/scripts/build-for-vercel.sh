@@ -3,6 +3,7 @@
 # @vercel/node bundler always includes it (GitHub CI runs this).
 set -e
 cd "$(dirname "$0")/../.."
+npm run gen:manifest
 npm run build -w web
 mkdir -p api/.web-dist
 cp -r web/dist/* api/.web-dist/

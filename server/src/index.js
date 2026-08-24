@@ -6,6 +6,7 @@ import { adminRouter } from './routes/admin.js';
 import { iconsRouter } from './routes/icons.js';
 import { proxyRouter } from './routes/proxy.js';
 import { dbReady } from './db.js';
+import { seoHtmlMiddleware, robotsHandler, sitemapHandler } from './seo.js';
 
 // On Vercel the DB is pulled from Blob at boot — wait for it so requests
 // never race a half-loaded database.
@@ -46,8 +47,16 @@ const webDist = [join(__dirname, '..', '..', 'web', 'dist'), join(__dirname, '..
   (p) => existsSync(p),
 );
 if (webDist) {
-  app.use(express.static(webDist));
-  app.get(/^\/(?!api).*/, (_req, res) => res.sendFile(join(webDist, 'index.html')));
+  // Crawler endpoints BEFORE static so no stale copies in dist can shadow
+  // the dynamically generated ones.
+  app.get('/robots.txt', robotsHandler);
+  app.get('/sitemap.xml', sitemapHandler);
+  // index:false so every HTML request flows through the SEO-injecting
+  // fallback below (static would otherwise serve the unmodified template).
+  app.use(express.static(webDist, { index: false }));
+  // Serve index.html with per-route title/description/canonical/JSON-LD
+  // injected, so crawlers get correct metadata without executing JS.
+  app.get(/^\/(?!api).*/, seoHtmlMiddleware(webDist));
 }
 
 export default app;

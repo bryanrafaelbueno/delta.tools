@@ -1,3 +1,4 @@
+import { navigate } from '../router';
 import { state } from '../state';
 import { registry } from '../converters/registry';
 import { CATEGORIES, type ConverterDef } from '../types';
@@ -41,7 +42,7 @@ export function renderMyPlugins(tab: 'favorites' | 'manage' = 'favorites'): HTML
     if (!btn) return;
     const t = btn.dataset.tab as 'favorites' | 'manage';
     tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
-    window.location.hash = t === 'manage' ? '/tools/manage' : '/tools';
+    navigate(t === 'manage' ? '/tools/manage' : '/tools');
   });
 
   if (tab === 'manage') {

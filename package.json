@@ -10,7 +10,8 @@
   ],
   "scripts": {
     "dev": "concurrently -n server,web -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w web\"",
-    "build": "npm run build -w web",
+    "gen:manifest": "node web/scripts/gen-tools-manifest.mjs",
+    "build": "npm run gen:manifest && npm run build -w web",
     "start": "npm run start -w server"
   },
   "devDependencies": {

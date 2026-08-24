@@ -1,3 +1,4 @@
+import { navigate } from '../router';
 import { api } from '../api';
 import { pluginStore } from '../plugins/store';
 import { pluginManager } from '../plugins/manager';
@@ -79,7 +80,7 @@ export function renderPlugin(id: string): HTMLElement {
       try {
         await api.publishPlugin({ ...plugin, _delete: true });
         toast('Plugin deleted', 'success');
-        window.location.hash = '/marketplace';
+        navigate('/marketplace');
       } catch (err) {
         toast(err instanceof Error ? err.message : 'Delete failed', 'error');
       }

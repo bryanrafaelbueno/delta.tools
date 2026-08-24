@@ -638,6 +638,7 @@
   font-size: 19px;
   font-weight: 600;
   color: var(--text);
+  margin: 0;
 }
 
 .page-sub {
