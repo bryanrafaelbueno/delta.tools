@@ -24,6 +24,47 @@ const UA =
 const execFileAsync = promisify(execFile);
 let hasCurl = null;
 
+// Best-effort, in-memory rate limit. It protects each server instance from
+// runaway plugins and casual abuse; serverless deployments should still put a
+// real rate limiter in front of the app for global enforcement.
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX = Math.max(1, Number(process.env.PROXY_RATE_LIMIT) || 120);
+const RATE_BUCKETS_MAX = 10_000;
+const rateBuckets = new Map();
+let lastSweep = Date.now();
+
+function clientKey(req) {
+  const forwarded = req.headers['x-forwarded-for'];
+  // Only trust the header when the deployment tells us there is a trusted
+  // reverse proxy in front (Vercel always is). Otherwise clients could spoof
+  // it and bypass their own bucket.
+  if ((process.env.VERCEL || process.env.TRUST_PROXY === '1') && typeof forwarded === 'string') {
+    return forwarded.split(',')[0].trim();
+  }
+  return req.ip || req.socket.remoteAddress || 'unknown';
+}
+
+function isRateLimited(req) {
+  const now = Date.now();
+  if (now - lastSweep >= RATE_WINDOW_MS) {
+    for (const [key, bucket] of rateBuckets) {
+      if (now - bucket.start >= RATE_WINDOW_MS) rateBuckets.delete(key);
+    }
+    lastSweep = now;
+  }
+  // Hard cap so a flood of spoofed keys cannot grow the map without bound.
+  if (rateBuckets.size >= RATE_BUCKETS_MAX) rateBuckets.clear();
+
+  const key = clientKey(req);
+  const bucket = rateBuckets.get(key);
+  if (!bucket || now - bucket.start >= RATE_WINDOW_MS) {
+    rateBuckets.set(key, { start: now, count: 1 });
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_MAX;
+}
+
 function isPrivateHost(hostname) {
   const h = hostname.toLowerCase().replace(/\.$/, '');
   if (h === 'localhost' || h.endsWith('.localhost')) return true;
@@ -182,6 +223,12 @@ proxyRouter.use((_req, res, next) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Proxy-Url');
   res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   next();
+});
+
+proxyRouter.use((req, res, next) => {
+  if (!isRateLimited(req)) return next();
+  res.setHeader('Retry-After', String(Math.ceil(RATE_WINDOW_MS / 1000)));
+  res.status(429).json({ error: 'too many proxy requests — try again shortly' });
 });
 
 async function handleProxy(req, res) {

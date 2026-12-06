@@ -220,6 +220,7 @@ const res = await fetch('/api/proxy', {
 | Behavior            | Value                                                                    |
 | ------------------- | ------------------------------------------------------------------------ |
 | Response size cap   | **256 MB** — larger responses are aborted (HTTP 413)                     |
+| Rate limit          | **120 requests/min per client** (best-effort, in-memory; configurable with `PROXY_RATE_LIMIT`). Exceeding it returns HTTP 429. |
 | Timeout             | 60 s                                                                     |
 | Redirects           | Up to 6 followed automatically                                           |
 | Private/loopback    | **Blocked** (SSRF protection): localhost, 10.x, 127.x, 169.254.x, etc.   |

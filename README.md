@@ -152,6 +152,8 @@ Delta.tools uses **JWT (HS256)** for accounts:
 | Variable | Description |
 | --- | --- |
 | `JWT_SECRET` | HMAC key used to sign login tokens. **Required in production** (`NODE_ENV=production` or Vercel) and should be a long random string. **Keep it private.** |
+| `PROXY_RATE_LIMIT` | Optional. Max `/api/proxy` requests per minute per client (default `120`). The limit is in-memory per server instance. |
+| `TRUST_PROXY` | Optional. Set to `1` behind a trusted reverse proxy so rate limits key on the client IP from `X-Forwarded-For`. |
 
 ### Cross-origin isolation
 
