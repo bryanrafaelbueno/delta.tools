@@ -17,4 +17,17 @@ function loadEnvFile(path) {
 loadEnvFile(join(__dirname, '..', '.env'));
 loadEnvFile(join(__dirname, '..', '..', '.env.local'));
 
-export const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+export const JWT_SECRET = (() => {
+  const secret = process.env.JWT_SECRET?.trim();
+  const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
+
+  if (!secret && isProduction) {
+    throw new Error(
+      'JWT_SECRET is required in production. Set it in server/.env or in the hosting environment.',
+    );
+  }
+  if (!secret) {
+    console.warn('[env] JWT_SECRET is not set — using an insecure development-only secret.');
+  }
+  return secret || 'dev-secret-change-me';
+})();

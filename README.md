@@ -151,7 +151,7 @@ Delta.tools uses **JWT (HS256)** for accounts:
 
 | Variable | Description |
 | --- | --- |
-| `JWT_SECRET` | HMAC key used to sign login tokens. **Keep it private.** |
+| `JWT_SECRET` | HMAC key used to sign login tokens. **Required in production** (`NODE_ENV=production` or Vercel) and should be a long random string. **Keep it private.** |
 
 ### Cross-origin isolation
 
