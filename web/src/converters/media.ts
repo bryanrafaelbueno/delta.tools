@@ -1,11 +1,11 @@
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { toBlobURL } from '@ffmpeg/util';
+import coreURL from '@ffmpeg/core?url';
+import wasmURL from '@ffmpeg/core/wasm?url';
 import { registry } from './registry';
 import { svgIconForExt, svgIcons } from '../ui/svg-icons';
 import { toResult } from './helpers';
 import { assertFileFitsMemory, type MemoryKind } from './memory';
-
-const CORE_URL = 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm';
 
 let ffmpegPromise: Promise<FFmpeg> | null = null;
 let loadProgress = 0;
@@ -19,10 +19,10 @@ export function getFfmpeg(): Promise<FFmpeg> {
     ffmpegPromise = (async () => {
       const ffmpeg = new FFmpeg();
       await ffmpeg.load({
-        coreURL: await toBlobURL(`${CORE_URL}/ffmpeg-core.js`, 'text/javascript', true, (e) => {
+        coreURL: await toBlobURL(coreURL, 'text/javascript', true, (e) => {
           loadProgress = (e.total > 0 ? e.received / e.total : 0) * 0.8;
         }),
-        wasmURL: await toBlobURL(`${CORE_URL}/ffmpeg-core.wasm`, 'application/wasm', true, (e) => {
+        wasmURL: await toBlobURL(wasmURL, 'application/wasm', true, (e) => {
           loadProgress = 0.8 + (e.total > 0 ? e.received / e.total : 0) * 0.2;
         }),
       });

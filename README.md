@@ -160,6 +160,12 @@ Delta.tools uses **JWT (HS256)** for accounts:
 ffmpeg.wasm requires `SharedArrayBuffer`, so both the dev server and the
 production server send `COOP: same-origin` and `COEP: require-corp` headers.
 
+### Media engine assets
+
+The ~32 MB ffmpeg.wasm core (`@ffmpeg/core`) is bundled and served from the
+app's own origin. It is fetched lazily on the first audio/video conversion, so
+media tools do not depend on a third-party CDN.
+
 ---
 
 ## Plugin development
