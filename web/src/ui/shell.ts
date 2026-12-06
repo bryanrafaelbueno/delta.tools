@@ -28,7 +28,7 @@ export function renderSidebar(): HTMLElement {
       <div class="nav-separator"></div>
       <a class="nav-item" href="/manage">${icon('wrench')} <span>Manage plugins</span></a>
       <a class="nav-item" href="/tools">${icon('star')} <span>Favorite Tools</span>
-        <span class="badge accent" id="favorites-count">${state.token ? favorites.length : ''}</span>
+        <span class="badge accent" id="favorites-count">${favorites.length}</span>
       </a>
       <div id="sidebar-favorites">
         ${
@@ -113,7 +113,7 @@ export function updateSidebarAuth(): void {
 export function updateSidebarFavorites(): void {
   const favorites = validFavorites().slice(0, 8);
   const badge = document.getElementById('favorites-count');
-  if (badge) badge.textContent = state.token ? String(favorites.length) : '';
+  if (badge) badge.textContent = String(favorites.length);
   const list = document.getElementById('sidebar-favorites');
   if (!list) return;
   list.innerHTML = favorites.length
