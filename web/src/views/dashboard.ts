@@ -37,12 +37,14 @@ export function renderDashboard(): HTMLElement {
   const el = document.createElement('div');
   el.className = 'view home';
 
+  const allConverters = registry.all();
+  const toolCount = allConverters.length;
   const popular = POPULAR.map((id) => registry.get(id)).filter((c) => c !== undefined).map((c) => c.def);
   const byCategory = new Map<Category, ConverterDef[]>();
   for (const cat of HOME_CATEGORIES) {
     byCategory.set(
       cat,
-      registry.all().filter((c) => c.def.category === cat).map((c) => c.def),
+      allConverters.filter((c) => c.def.category === cat).map((c) => c.def),
     );
   }
 
@@ -54,7 +56,7 @@ export function renderDashboard(): HTMLElement {
         <p class="hero-sub">Images, audio, video, PDFs and archives — private, free and instant. No uploads, no waiting.</p>
         <div class="hero-search">
           ${icon('search')}
-          <input type="text" id="hero-search-input" placeholder="Search 140+ tools… e.g. wav, pdf, base64" autocomplete="off" />
+          <input type="text" id="hero-search-input" placeholder="Search ${toolCount} tools… e.g. wav, pdf, base64" autocomplete="off" />
           <span class="slash">/</span>
         </div>
         <div class="search-results" id="search-results" hidden></div>
