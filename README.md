@@ -167,8 +167,9 @@ origin, no network, no cookies, no access to the parent page. Files move
 through `postMessage` as `ArrayBuffer`s, and installed plugins live in
 IndexedDB on your device.
 
-See [docs/PLUGIN_API.md](docs/PLUGIN_API.md) for the full authoring guide,
-plus example plugins seeded into the marketplace (`server/src/seed.js`).
+See [docs/PLUGIN_API.md](docs/PLUGIN_API.md) for the full authoring guide.
+The marketplace ships empty: sign in, publish a plugin from the Marketplace
+page, and a moderator must approve it before it is listed publicly.
 
 ---
 
