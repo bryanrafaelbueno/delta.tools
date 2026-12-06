@@ -131,7 +131,7 @@ npm start        # serves the built web app + API on :3001
 ## Interface
 
 Run `npm run dev` and open http://localhost:5173 — the dashboard is a clean
-centered search over 136 built-in converters, with favorites and the plugin
+centered search over 119 built-in converters, with favorites and the plugin
 marketplace one click away.
 
 ---
