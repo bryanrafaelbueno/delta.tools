@@ -5,6 +5,7 @@ import { renderSidebar, updateSidebarAuth, updateSidebarFavorites } from './ui/s
 import { currentRoute, navigate, routePath, type Route } from './router';
 import { applySeo } from './seo';
 import { registerBuiltinConverters } from './converters';
+import { registry } from './converters/registry';
 import { state } from './state';
 import { api } from './api';
 import { icon, logo } from './ui/icons';
@@ -138,6 +139,14 @@ async function boot(): Promise<void> {
 
   render();
 
+  // Plugins live in IndexedDB and load after the first paint. If this page was
+  // opened directly on a plugin tool (shared link or reload), the first render
+  // cannot find it yet — re-render once plugins are ready, as long as the user
+  // is still on that same route.
+  const bootRoute = currentRoute().route;
+  const bootToolId = bootRoute.name === 'tool' ? bootRoute.id : null;
+  const awaitingPluginTool = bootToolId !== null && !registry.get(bootToolId);
+
   // Rewrite legacy "#/..." URLs (pre-SEO routing) to clean paths.
   const first = currentRoute();
   if (first.legacyHash) history.replaceState({}, '', routePath(first.route));
@@ -153,6 +162,11 @@ async function boot(): Promise<void> {
     await pluginManager.loadAll();
   } catch (err) {
     console.error('Failed to load installed plugins:', err);
+  }
+
+  if (awaitingPluginTool && bootToolId && registry.get(bootToolId)) {
+    const route = currentRoute().route;
+    if (route.name === 'tool' && route.id === bootToolId) render();
   }
 
   if (state.token) {
