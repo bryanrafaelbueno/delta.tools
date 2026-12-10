@@ -8,7 +8,7 @@ import { dirname as pathDirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const webRoot = fileURLToPath(new URL('..', import.meta.url));
-const outFile = new URL('../../shared/tools-manifest.json', import.meta.url).pathname;
+const outFile = fileURLToPath(new URL('../../shared/tools-manifest.json', import.meta.url));
 
 const SITE_NAME = 'Delta.tools';
 export const CATEGORY_LABELS = {
