@@ -6,6 +6,7 @@ import { download } from '../converters/helpers';
 import { bindToolCards, toolCard } from './dashboard';
 import { getFfmpegProgress } from '../converters/media';
 import { toast } from '../ui/toast';
+import { createImagePreview, isImageOutput, openImagePreview } from '../ui/image-preview';
 import { state } from '../state';
 import { api } from '../api';
 import { icon } from '../ui/icons';
@@ -73,6 +74,23 @@ export function renderTool(id: string): HTMLElement {
   // Retained input+result bytes on this page; we count it so a stream of
   // conversions cannot silently exceed the mobile memory budget.
   let retainedBytes = 0;
+
+  // Object URLs backing image previews. They are revoked when the user leaves
+  // the view so decoded image blobs do not accumulate across SPA navigations.
+  const previewUrls = new Set<string>();
+  const releasePreviews = (): void => {
+    for (const url of previewUrls) URL.revokeObjectURL(url);
+    previewUrls.clear();
+  };
+  const onLeave = (): void => {
+    releasePreviews();
+    window.removeEventListener('pagehide', onLeave);
+    window.removeEventListener('delta:navigate', onLeave);
+    window.removeEventListener('popstate', onLeave);
+  };
+  window.addEventListener('pagehide', onLeave);
+  window.addEventListener('delta:navigate', onLeave);
+  window.addEventListener('popstate', onLeave);
 
   const sizeHint = lowMemory
     ? `max ~${formatBytes(Math.floor(memoryLimit / estimatePeakBytes(1, kind)))} per ${def.from.toUpperCase()} · `
@@ -335,22 +353,64 @@ export function renderTool(id: string): HTMLElement {
     const resultPanel = el.querySelector('#result-panel') as HTMLElement;
     resultPanel.style.display = 'block';
     const wrap = el.querySelector('#results') as HTMLElement;
+    const image = isImageOutput(result);
     const row = document.createElement('div');
     row.className = 'converter-row';
     row.innerHTML = `
-      <div class="file-info">
-        <div class="file-name">${escapeHtml(result.name)}</div>
-        <div class="file-size">${formatBytes(result.data.byteLength)}</div>
+      <div class="result-main">
+        <div class="file-info">
+          <div class="file-name">${escapeHtml(result.name)}</div>
+          <div class="file-size">${formatBytes(result.data.byteLength)}</div>
+        </div>
       </div>
       <span class="arrow-icon">&#10003;</span>
-      <button class="btn btn-primary" data-action="download-result" style="margin-left:auto">Download</button>
+      <div class="result-actions">
+        ${image ? '<button class="btn btn-ghost" type="button" data-action="preview-result">Preview</button>' : ''}
+        <button class="btn btn-primary" type="button" data-action="download-result">Download</button>
+      </div>
     `;
     row.querySelector('[data-action="download-result"]')!.addEventListener('click', () => {
       download(result.data, result.name);
     });
+    if (image) attachImagePreview(row, result);
     wrap.prepend(row);
     const ext = result.name.split('.').pop()?.toLowerCase() ?? '';
     if (TEXT_OUTPUTS.has(ext)) showResultText(result);
+  }
+
+  function attachImagePreview(
+    row: HTMLElement,
+    result: { name: string; type: string; data: ArrayBuffer },
+  ): void {
+    const preview = createImagePreview(result, 'result-thumb-img');
+    if (!preview) return;
+    previewUrls.add(preview.url);
+
+    const previewBtn = row.querySelector('[data-action="preview-result"]') as HTMLButtonElement;
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'result-thumb';
+    thumb.title = 'Preview image';
+    thumb.setAttribute('aria-label', `Preview ${result.name}`);
+    thumb.appendChild(preview.img);
+    row.querySelector('.result-main')!.prepend(thumb);
+
+    const open = (): void => openImagePreview(result, preview.url);
+    thumb.addEventListener('click', open);
+    previewBtn.addEventListener('click', open);
+
+    const sizeEl = row.querySelector('.file-size') as HTMLElement;
+    preview.img.addEventListener('load', () => {
+      sizeEl.textContent = `${formatBytes(result.data.byteLength)} · ${preview.img.naturalWidth} × ${preview.img.naturalHeight} px`;
+    });
+    // Some image formats (e.g. HEIC in browsers without support) cannot be
+    // decoded; drop the thumbnail instead of showing a broken image.
+    preview.img.addEventListener('error', () => {
+      thumb.remove();
+      previewBtn.remove();
+      preview.revoke();
+      previewUrls.delete(preview.url);
+    });
   }
 
   const TEXT_OUTPUTS = new Set(['txt', 'md', 'csv', 'json', 'html']);

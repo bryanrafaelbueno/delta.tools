@@ -4,8 +4,22 @@ import { toast } from '../ui/toast';
 import { convertWithPlugin } from '../plugins/manager';
 import { renderIcon, hydrateSvgIconsAsync } from '../ui/icon-render';
 import { svgIcons } from '../ui/svg-icons';
+import { createImagePreview, isImageOutput, openImagePreview, type ImagePreviewHandle } from '../ui/image-preview';
+import { formatBytes } from '../converters/helpers';
 import { extOf } from '../types';
 import type { MarketplacePlugin, ConvertInput } from '../types';
+
+// Plugin test previews own one object URL per plugin; release it when the test
+// is re-run or the user navigates away.
+const testPreviews = new Map<string, ImagePreviewHandle>();
+
+function releaseTestPreviews(): void {
+  for (const preview of testPreviews.values()) preview.revoke();
+  testPreviews.clear();
+}
+
+window.addEventListener('delta:navigate', releaseTestPreviews);
+window.addEventListener('popstate', releaseTestPreviews);
 
 export function renderModeration(): HTMLElement {
   const el = document.createElement('div');
@@ -214,6 +228,8 @@ async function runTest(p: MarketplacePlugin, btn: HTMLButtonElement): Promise<vo
   const resultEl = document.querySelector(`[data-test-result="${p.id}"]`) as HTMLElement | null;
   btn.disabled = true;
   btn.textContent = 'Testing…';
+  testPreviews.get(p.id)?.revoke();
+  testPreviews.delete(p.id);
   try {
     const input = customInputs.get(p.id) ?? makeTestInput(p);
     const raw = await convertWithPlugin(
@@ -233,9 +249,13 @@ async function runTest(p: MarketplacePlugin, btn: HTMLButtonElement): Promise<vo
     );
     const out = normalizeResult(raw, p);
     const size = out.data.byteLength;
-    const preview = previewOutput(out);
     if (resultEl) {
-      resultEl.innerHTML = `<div class="mod-test-pass">&#10003; Ran successfully with <b>${escapeHtml(input.name)}</b> — produced <b>${escapeHtml(out.name)}</b> (${size} bytes).<br/>${preview}</div>`;
+      const pass = document.createElement('div');
+      pass.className = 'mod-test-pass';
+      pass.innerHTML = `&#10003; Ran successfully with <b>${escapeHtml(input.name)}</b> — produced <b>${escapeHtml(out.name)}</b> (${size} bytes).`;
+      const preview = buildOutputPreview(out, p.id);
+      if (preview) pass.appendChild(preview);
+      resultEl.replaceChildren(pass);
     }
     toast('Test passed', 'success');
   } catch (err) {
@@ -295,17 +315,57 @@ function mimeFor(ext: string): string {
   return map[ext] ?? 'application/octet-stream';
 }
 
-function previewOutput(out: { name: string; type: string; data: ArrayBuffer }): string {
+function buildOutputPreview(
+  out: { name: string; type: string; data: ArrayBuffer },
+  pluginId: string,
+): HTMLElement | null {
+  if (isImageOutput(out)) {
+    const preview = createImagePreview(out, 'mod-test-img');
+    if (!preview) return null;
+    testPreviews.set(pluginId, preview);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'mod-test-preview';
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'mod-test-thumb';
+    thumb.title = 'Preview image';
+    thumb.setAttribute('aria-label', `Preview ${out.name}`);
+    thumb.appendChild(preview.img);
+    const open = (): void => openImagePreview(out, preview.url);
+    thumb.addEventListener('click', open);
+
+    const meta = document.createElement('div');
+    meta.className = 'file-size';
+    meta.textContent = formatBytes(out.data.byteLength);
+    preview.img.addEventListener('load', () => {
+      meta.textContent = `${formatBytes(out.data.byteLength)} · ${preview.img.naturalWidth} × ${preview.img.naturalHeight} px`;
+    });
+    preview.img.addEventListener('error', () => {
+      thumb.remove();
+      meta.remove();
+      preview.revoke();
+      testPreviews.delete(pluginId);
+    });
+
+    wrap.append(thumb, meta);
+    return wrap;
+  }
+
   const isText = out.type.startsWith('text/') || out.type.includes('json') || out.type.includes('xml');
   if (isText) {
     try {
-      const text = new TextDecoder().decode(out.data).slice(0, 200);
-      return `<pre class="code-view" style="max-height:160px;margin-top:8px">${escapeHtml(text)}</pre>`;
+      const pre = document.createElement('pre');
+      pre.className = 'code-view';
+      pre.style.maxHeight = '160px';
+      pre.style.marginTop = '8px';
+      pre.textContent = new TextDecoder().decode(out.data).slice(0, 200);
+      return pre;
     } catch {
-      return '';
+      return null;
     }
   }
-  return '';
+  return null;
 }
 
 function escapeHtml(s: string): string {
