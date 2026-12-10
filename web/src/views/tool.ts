@@ -412,6 +412,7 @@ function acceptType(ext: string): string {
     avif: 'image/avif',
     gif: 'image/gif',
     heic: 'image/heic',
+    svg: 'image/svg+xml',
     mp3: 'audio/mpeg',
     wav: 'audio/wav',
     ogg: 'audio/ogg',

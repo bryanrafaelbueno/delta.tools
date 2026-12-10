@@ -1,4 +1,5 @@
 import { registerImageConverters } from './image';
+import { registerSvgConverters } from './svg';
 import { registerHeicConverters } from './heic';
 import { registerMediaConverters } from './media';
 import { registerPdfConverters } from './pdf';
@@ -8,6 +9,7 @@ import { registerRepairConverters } from './repair';
 
 export function registerBuiltinConverters(): void {
   registerImageConverters();
+  registerSvgConverters();
   registerHeicConverters();
   registerMediaConverters();
   registerPdfConverters();

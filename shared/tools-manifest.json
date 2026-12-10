@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T02:41:56.918Z",
+  "generatedAt": "2026-12-10T05:46:18.898Z",
   "siteName": "Delta.tools",
   "categories": [
     {
@@ -797,6 +797,46 @@
       "to": "webp",
       "seoTitle": "PNG to WEBP — Free Online Converter | Delta.tools",
       "seoDescription": "Convert PNG to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-svg-jpeg",
+      "name": "SVG to JPEG",
+      "description": "Rasterize SVG vector images to JPEG right in your browser",
+      "category": "image",
+      "from": "svg",
+      "to": "jpeg",
+      "seoTitle": "SVG to JPEG — Free Online Converter | Delta.tools",
+      "seoDescription": "Rasterize SVG vector images to JPEG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-svg-jpg",
+      "name": "SVG to JPG",
+      "description": "Rasterize SVG vector images to JPG right in your browser",
+      "category": "image",
+      "from": "svg",
+      "to": "jpg",
+      "seoTitle": "SVG to JPG — Free Online Converter | Delta.tools",
+      "seoDescription": "Rasterize SVG vector images to JPG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-svg-png",
+      "name": "SVG to PNG",
+      "description": "Rasterize SVG vector images to PNG right in your browser",
+      "category": "image",
+      "from": "svg",
+      "to": "png",
+      "seoTitle": "SVG to PNG — Free Online Converter | Delta.tools",
+      "seoDescription": "Rasterize SVG vector images to PNG right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
+    },
+    {
+      "id": "img-svg-webp",
+      "name": "SVG to WEBP",
+      "description": "Rasterize SVG vector images to WEBP right in your browser",
+      "category": "image",
+      "from": "svg",
+      "to": "webp",
+      "seoTitle": "SVG to WEBP — Free Online Converter | Delta.tools",
+      "seoDescription": "Rasterize SVG vector images to WEBP right in your browser. Free and 100% private — your files never leave your device. No upload, no sign-up."
     },
     {
       "id": "img-webp-jpeg",

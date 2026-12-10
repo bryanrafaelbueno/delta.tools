@@ -30,7 +30,7 @@ Ideal for anyone who wants a free, private, and ad-free alternative to online co
 ## Features
 
 - 100% in-browser conversions — files never leave your machine
-- Images — PNG, JPG, WEBP, BMP, ICO, AVIF, GIF, HEIC (iPhone photos)
+- Images — PNG, JPG, WEBP, BMP, ICO, AVIF, GIF, HEIC (iPhone photos), SVG → PNG/JPG/WEBP
 - Audio — MP3, WAV, OGG, FLAC, AAC, M4A, OPUS
 - Video — MP4, WebM, MOV, MKV, AVI + GIF export + audio extraction
 - Documents — PDF → images, images → PDF, PDF merge, PDF compress
@@ -131,7 +131,7 @@ npm start        # serves the built web app + API on :3001
 ## Interface
 
 Run `npm run dev` and open http://localhost:5173 — the dashboard is a clean
-centered search over 119 built-in converters, with favorites and the plugin
+centered search over 123 built-in converters, with favorites and the plugin
 marketplace one click away.
 
 ---

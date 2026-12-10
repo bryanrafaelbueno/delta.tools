@@ -344,6 +344,12 @@ const HARNESS = String.raw`
   inputs.csv = { name: 't.csv', ext: 'csv', type: 'text/csv', data: enc('name,age,city\nana,30,sao paulo\nbob,25,rio\n') };
   inputs.md = { name: 't.md', ext: 'md', type: 'text/markdown', data: enc('# Title\n\nSome **bold** text\n') };
   inputs.html = { name: 't.html', ext: 'html', type: 'text/html', data: enc('<html><body><h1>Hi</h1></body></html>') };
+  inputs.svg = {
+    name: 't.svg',
+    ext: 'svg',
+    type: 'image/svg+xml',
+    data: enc('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#38bdf8"/><circle cx="32" cy="32" r="16" fill="#ffffff"/></svg>'),
+  };
 
   // archives via fflate (bytes generated in node, passed as base64)
   const b64ToBuf = (b64s) => {
@@ -463,6 +469,7 @@ const HARNESS = String.raw`
   const MIME_LOOKUP = {
     png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', bmp: 'image/bmp',
     ico: 'image/x-icon', avif: 'image/avif', gif: 'image/gif', heic: 'image/heic',
+    svg: 'image/svg+xml',
     mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', flac: 'audio/flac', aac: 'audio/aac',
     m4a: 'audio/mp4', opus: 'audio/opus', mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime',
     mkv: 'video/x-matroska', avi: 'video/x-msvideo', pdf: 'application/pdf', zip: 'application/zip',
