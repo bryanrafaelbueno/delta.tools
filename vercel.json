@@ -2,17 +2,21 @@
   "version": 2,
   "buildCommand": "sh server/scripts/build-for-vercel.sh",
   "installCommand": "npm install",
-  "builds": [
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{api/.web-dist/**,shared/**}"
+    }
+  },
+  "headers": [
     {
-      "src": "api/index.js",
-      "use": "@vercel/node",
-      "config": {
-        "includeFiles": ["api/.web-dist/**", "web/dist/**", "shared/**"]
-      }
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
+      ]
     }
   ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "api/index.js" },
-    { "src": "/(.*)", "dest": "api/index.js" }
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api" }
   ]
 }
