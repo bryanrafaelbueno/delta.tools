@@ -222,10 +222,10 @@ const res = await fetch('/api/proxy', {
 | Response size cap   | **256 MB** — larger responses are aborted (HTTP 413)                     |
 | Rate limit          | **120 requests/min per client** (best-effort, in-memory; configurable with `PROXY_RATE_LIMIT`). Exceeding it returns HTTP 429. |
 | Timeout             | 60 s                                                                     |
-| Redirects           | Up to 6 followed automatically                                           |
-| Private/loopback    | **Blocked** (SSRF protection): localhost, 10.x, 127.x, 169.254.x, etc.   |
+| Redirects           | Up to 6 followed, with every hop re-validated before fetching            |
+| Private/loopback    | **Blocked** (SSRF protection): localhost, private IPv4/IPv6 ranges, IPv4-mapped IPv6, hostnames resolving to private addresses, and redirects to any of those |
 | Cookies             | **Stripped** — your session cookies never leave the browser              |
-| `Content-Type`      | Passed through from the upstream as-is                                   |
+| `Content-Type`      | Passed through from the upstream as-is, with a sandbox CSP + `nosniff` so proxied documents can never run as the app's origin |
 | Status code         | The upstream status is relayed (`200`, `404`, `502`, …)                  |
 | HTTP/1.1            | The proxy speaks HTTP/1.1 (curl, or a node fallback), not HTTP/2         |
 
@@ -264,14 +264,17 @@ Plugins run inside an `iframe` with `sandbox="allow-scripts"` only:
 - **Opaque origin** — no `allow-same-origin`, so the plugin can never reach
   the parent page, its cookies, `localStorage` or the DOM of the app.
 - **CSP locked down** — `default-src 'none'`, only `script-src 'unsafe-eval'`
-  (needed to evaluate the plugin) and `connect-src *` (network through the
-  proxy). No images, media or frames can be loaded.
-- **Communication via `postMessage`** — files travel as `ArrayBuffer`s
-  (structured-clone-safe); the parent listens only to messages whose
-  `event.source` is the plugin's own iframe.
+  (needed to evaluate the plugin) and `connect-src` limited to the app's own
+  origin (network through `/api/proxy`). No images, media or frames can be
+  loaded and direct requests to other origins are blocked.
+- **Private `MessageChannel`** — after the initial load, files and results
+  travel over a dedicated port that is never exposed to any other document.
+  If the plugin navigates its iframe, the port is lost and pending work fails.
 - **The main app never imports or evaluates plugin code in its own context.**
-- **Network is proxied** — private/loopback hosts are rejected and cookies
-  are stripped server-side, so a plugin cannot probe your local network or
-  impersonate your session.
+- **Network is proxied** — private/loopback hosts, redirects to private hosts
+  and DNS answers pointing at private addresses are rejected, and cookies
+  are stripped server-side, so a plugin cannot probe the server's internal
+  network or impersonate your session.
 - Malicious plugins are limited to: converting your file and fetching public
-  URLs — which is exactly what the marketplace is for.
+  URLs through the proxy — note that this means a malicious plugin can send
+  your file contents to a public URL, so only install plugins you trust.

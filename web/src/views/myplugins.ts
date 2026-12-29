@@ -9,6 +9,7 @@ import { pluginStore } from '../plugins/store';
 import { pluginManager } from '../plugins/manager';
 import { renderIcon, hydrateSvgIconsAsync } from '../ui/icon-render';
 import { svgIcons } from '../ui/svg-icons';
+import { escapeHtml } from '../ui/escape';
 import { bindToolCards } from './dashboard';
 
 export function renderMyPlugins(tab: 'favorites' | 'manage' = 'favorites'): HTMLElement {
@@ -96,14 +97,14 @@ export function renderMyPlugins(tab: 'favorites' | 'manage' = 'favorites'): HTML
           <div class="head">
             <div class="picon">${renderIcon(p.icon || svgIcons.plugin, p.iconColor, 22)}</div>
             <div>
-              <div class="pname">${p.name}</div>
-              <div class="pauthor">by ${p.author} · v${p.version}</div>
+              <div class="pname">${escapeHtml(p.name)}</div>
+              <div class="pauthor">by ${escapeHtml(p.author)} · v${escapeHtml(p.version)}</div>
             </div>
           </div>
-          <div class="pdesc">${p.description}</div>
+          <div class="pdesc">${escapeHtml(p.description)}</div>
           <div class="pfooter">
-            <div class="pstats">${p.inputs.map((i) => i.toUpperCase()).join(', ')} → ${p.outputs.map((o) => o.toUpperCase()).join(', ')} · ${converterCount} converters</div>
-            <button class="btn btn-danger" data-uninstall="${p.id}" style="padding:5px 12px;font-size:12px">Uninstall</button>
+            <div class="pstats">${p.inputs.map((i) => escapeHtml(i.toUpperCase())).join(', ')} → ${p.outputs.map((o) => escapeHtml(o.toUpperCase())).join(', ')} · ${converterCount} converters</div>
+            <button class="btn btn-danger" data-uninstall="${escapeHtml(p.id)}" style="padding:5px 12px;font-size:12px">Uninstall</button>
           </div>
         </div>
       `;
@@ -126,15 +127,15 @@ export function renderMyPlugins(tab: 'favorites' | 'manage' = 'favorites'): HTML
 function favCard(def: ConverterDef): string {
   const multi = def.to === 'pdf-merge' ? ' ⧉' : '';
   return `
-    <div class="tool-card" data-tool-id="${def.id}">
+    <div class="tool-card" data-tool-id="${escapeHtml(def.id)}">
       <div class="tool-card-top">
         <div class="icon">${renderIcon(def.icon || svgIcons.plugin, def.iconColor, 20)}</div>
-        <button class="fav-btn fav-on" data-unfav="${def.id}" title="Remove from favorites">${icon('star')}</button>
+        <button class="fav-btn fav-on" data-unfav="${escapeHtml(def.id)}" title="Remove from favorites">${icon('star')}</button>
       </div>
-      <div class="name">${def.name}${multi}</div>
-      <div class="desc">${def.description}</div>
+      <div class="name">${escapeHtml(def.name)}${multi}</div>
+      <div class="desc">${escapeHtml(def.description)}</div>
       <div class="meta">
-        <span class="badge">${def.from} → ${def.to}</span>
+        <span class="badge">${escapeHtml(def.from)} → ${escapeHtml(def.to)}</span>
         <span class="badge">${CATEGORIES[def.category].label}</span>
       </div>
     </div>

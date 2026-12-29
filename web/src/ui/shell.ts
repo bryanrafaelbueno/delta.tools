@@ -3,6 +3,7 @@ import { state } from '../state';
 import { icon, logo } from './icons';
 import { registry } from '../converters/registry';
 import { renderIcon, hydrateSvgIconsAsync } from './icon-render';
+import { escapeHtml } from './escape';
 import type { ConverterDef } from '../types';
 
 export function renderSidebar(): HTMLElement {
@@ -35,7 +36,7 @@ export function renderSidebar(): HTMLElement {
           state.token
             ? favorites.length
               ? favorites
-                  .map((d) => `<a class="nav-item nested" data-tool="${d.id}" href="/tool/${d.id}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${d.name}</span></a>`)
+                  .map((d) => `<a class="nav-item nested" data-tool="${escapeHtml(d.id)}" href="/tool/${escapeHtml(d.id)}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${escapeHtml(d.name)}</span></a>`)
                   .join('')
               : '<div class="nav-item nested muted" href="/tools">No favorites yet — star a tool</div>'
             : '<div class="nav-item nested muted" href="/auth">Sign in to save favorites</div>'
@@ -47,10 +48,10 @@ export function renderSidebar(): HTMLElement {
       <a class="nav-item" href="/settings">${icon('settings')} <span>Settings</span></a>
       <div class="nav-separator"></div>
       <div class="nav-profile" id="profile" data-route="${state.token ? '/profile' : '/auth'}">
-        <div class="avatar" id="profile-avatar">${state.user ? state.user.username[0].toUpperCase() : '?'}</div>
+        <div class="avatar" id="profile-avatar">${state.user ? escapeHtml(state.user.username[0].toUpperCase()) : '?'}</div>
         <div class="who">
-          <div class="name" id="profile-name">${state.user ? state.user.username : 'Sign in'}</div>
-          <div class="role" id="profile-role" style="${state.user && state.user.role ? '' : 'display:none'}">${state.user && state.user.role ? state.user.role : ''}</div>
+          <div class="name" id="profile-name">${state.user ? escapeHtml(state.user.username) : 'Sign in'}</div>
+          <div class="role" id="profile-role" style="${state.user && state.user.role ? '' : 'display:none'}">${state.user && state.user.role ? escapeHtml(state.user.role) : ''}</div>
         </div>
       </div>
     </div>
@@ -118,7 +119,7 @@ export function updateSidebarFavorites(): void {
   if (!list) return;
   list.innerHTML = favorites.length
     ? favorites
-        .map((d) => `<a class="nav-item nested" data-tool="${d.id}" href="/tool/${d.id}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${d.name}</span></a>`)
+        .map((d) => `<a class="nav-item nested" data-tool="${escapeHtml(d.id)}" href="/tool/${escapeHtml(d.id)}"><span class="fav-icon">${renderIcon(d.icon, d.iconColor, 14)}</span> <span>${escapeHtml(d.name)}</span></a>`)
         .join('')
     : '<div class="nav-item nested muted">No favorites yet — star a tool</div>';
   hydrateSvgIconsAsync(list);

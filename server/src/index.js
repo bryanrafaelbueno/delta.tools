@@ -7,16 +7,32 @@ import { iconsRouter } from './routes/icons.js';
 import { proxyRouter } from './routes/proxy.js';
 import { dbReady } from './db.js';
 import { seoHtmlMiddleware, robotsHandler, sitemapHandler } from './seo.js';
+import { APP_CSP, BASE_SECURITY_HEADERS, SANDBOX_PATH } from './security-headers.js';
 
 // On Vercel the DB is pulled from Blob at boot — wait for it so requests
 // never race a half-loaded database.
 await dbReady;
 
 const app = express();
+app.disable('x-powered-by');
 app.use(express.json({ limit: '5mb' }));
 
-// Cross-origin isolation: required by ffmpeg.wasm (SharedArrayBuffer)
-app.use((_req, res, next) => {
+// Security headers for every response. Individual routes (icon proxy,
+// general proxy) may override Content-Security-Policy with a stricter policy.
+app.use((req, res, next) => {
+  const isSandbox = req.path === SANDBOX_PATH;
+  for (const [key, value] of Object.entries(BASE_SECURITY_HEADERS)) {
+    // The plugin sandbox document must be frameable by the app; it keeps its
+    // own restrictive meta CSP (see web/public/sandbox.html).
+    if (isSandbox && key === 'X-Frame-Options') continue;
+    res.setHeader(key, value);
+  }
+  if (isSandbox) {
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  } else {
+    res.setHeader('Content-Security-Policy', APP_CSP);
+  }
+  // Cross-origin isolation: required by ffmpeg.wasm (SharedArrayBuffer)
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
   next();

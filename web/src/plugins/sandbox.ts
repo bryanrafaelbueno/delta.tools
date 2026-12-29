@@ -6,102 +6,106 @@ interface SandboxMessage {
   payload?: unknown;
 }
 
-const SANDBOX_HTML = `
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-eval' 'unsafe-inline'; img-src 'none'; media-src 'none'; connect-src *; style-src 'unsafe-inline'">
-</head>
-<body>
-<script>
-  let converter = null;
-  const originalEval = eval;
-
-  self.addEventListener('message', async (event) => {
-    const msg = event.data;
-    if (msg.kind === 'load') {
-      try {
-        // Run plugin code inside a function scope so 'return' works like module code
-        const factory = originalEval('(function(){ ' + msg.payload.code + ' })');
-        const mod = factory();
-        if (!mod || typeof mod.convert !== 'function') {
-          throw new Error('Plugin must export a convert(input) function');
-        }
-        converter = mod.convert;
-        parent.postMessage({ kind: 'ready' }, '*');
-      } catch (err) {
-        parent.postMessage({ kind: 'error', payload: String(err && err.message || err) }, '*');
-      }
-    } else if (msg.kind === 'convert' && converter) {
-      try {
-        const input = msg.payload.input;
-        const result = await converter(input);
-        parent.postMessage({ kind: 'result', reqId: msg.reqId, payload: result }, '*');
-      } catch (err) {
-        parent.postMessage({ kind: 'error', reqId: msg.reqId, payload: String(err && err.message || err) }, '*');
-      }
-    }
-  });
-</script>
-</body>
-</html>
-`;
+// The sandbox document lives at /sandbox.html (web/public/sandbox.html). It
+// has its own CSP (allowing eval for plugin code and network limited to the
+// app origin's /api/proxy), so the main app shell can keep a strict CSP
+// without 'unsafe-inline' or 'unsafe-eval'. The iframe is sandboxed to an
+// opaque origin, so it can never touch the parent DOM, cookies or storage.
+const SANDBOX_URL = '/sandbox.html';
+const CONVERT_TIMEOUT_MS = 120_000;
 
 export class Sandbox {
   private iframe: HTMLIFrameElement;
+  private port: MessagePort;
+  private port2: MessagePort | null;
   private ready: Promise<void>;
-  private pending = new Map<number, { resolve: (v: ConvertResult) => void; reject: (e: Error) => void }>();
+  private rejectReady: (e: Error) => void;
+  private pending = new Map<number, { resolve: (v: ConvertResult) => void; reject: (e: Error) => void; timer: number }>();
   private nextId = 1;
+  private initialized = false;
+  private dead = false;
+  private destroyed = false;
 
   constructor(manifest: PluginManifest) {
     this.iframe = document.createElement('iframe');
     this.iframe.style.display = 'none';
     this.iframe.setAttribute('sandbox', 'allow-scripts');
-    this.iframe.srcdoc = SANDBOX_HTML;
-    document.body.appendChild(this.iframe);
-    const contentWindow = this.iframe.contentWindow!;
+    this.iframe.setAttribute('aria-hidden', 'true');
+    this.iframe.tabIndex = -1;
 
-    // Sandboxed (opaque origin) frames are cross-origin: listen on the parent
-    // window and filter messages by event.source instead.
-    const onMessage = (event: MessageEvent<SandboxMessage>): void => {
-      if (event.source !== contentWindow) return;
+    const channel = new MessageChannel();
+    this.port = channel.port1;
+    this.port2 = channel.port2;
+
+    let resolveReady: () => void = () => {};
+    this.rejectReady = () => {};
+    this.ready = new Promise<void>((resolve, reject) => {
+      resolveReady = resolve;
+      this.rejectReady = reject;
+    });
+    // Avoid unhandled rejection noise if a caller never awaits init().
+    this.ready.catch(() => undefined);
+
+    this.port.onmessage = (event: MessageEvent<SandboxMessage>) => {
       const msg = event.data;
-      const reqId = msg.reqId;
-      if (msg.kind === 'result' && reqId != null) {
-        const p = this.pending.get(reqId);
-        if (p) {
-          this.pending.delete(reqId);
-          p.resolve(msg.payload as ConvertResult);
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.kind === 'ready') {
+        resolveReady();
+        return;
+      }
+      if (msg.kind === 'error') {
+        const err = new Error(String(msg.payload ?? 'Plugin error'));
+        if (msg.reqId != null) {
+          this.settle(msg.reqId, null, err);
+        } else {
+          this.rejectReady(err);
         }
-      } else if (msg.kind === 'error') {
-        if (reqId != null) {
-          const p = this.pending.get(reqId);
-          if (p) {
-            this.pending.delete(reqId);
-            p.reject(new Error(String(msg.payload)));
-          }
-        }
+        return;
+      }
+      if (msg.kind === 'result' && msg.reqId != null) {
+        this.settle(msg.reqId, msg.payload as ConvertResult, null);
       }
     };
-    window.addEventListener('message', onMessage);
+    if (typeof this.port.start === 'function') this.port.start();
 
-    this.ready = new Promise((resolve, reject) => {
-      const onReady = (event: MessageEvent<SandboxMessage>): void => {
-        if (event.source !== contentWindow) return;
-        if (event.data?.kind === 'ready') {
-          window.removeEventListener('message', onReady);
-          resolve();
-        } else if (event.data?.kind === 'error') {
-          window.removeEventListener('message', onReady);
-          reject(new Error(String(event.data.payload)));
-        }
-      };
-      window.addEventListener('message', onReady);
-      this.iframe.addEventListener('load', () => {
-        contentWindow.postMessage({ kind: 'load', payload: { code: manifest.entry } }, '*');
-      });
+    // Only the very first load gets the MessagePort + plugin code. If the
+    // iframe ever loads another document (e.g. plugin navigates itself away),
+    // the port is gone and we fail all pending/future work — file buffers are
+    // never posted to a foreign document.
+    this.iframe.addEventListener('load', () => {
+      if (this.destroyed) return;
+      if (this.initialized) {
+        this.dead = true;
+        this.failAll(new Error('Sandbox navigated unexpectedly'));
+        return;
+      }
+      this.initialized = true;
+      const contentWindow = this.iframe.contentWindow;
+      const port2 = this.port2;
+      this.port2 = null;
+      if (!contentWindow || !port2) {
+        this.dead = true;
+        this.rejectReady(new Error('Sandbox failed to initialize'));
+        return;
+      }
+      contentWindow.postMessage({ kind: 'init', payload: { code: manifest.entry } }, '*', [port2]);
     });
+
+    this.iframe.src = SANDBOX_URL;
+    document.body.appendChild(this.iframe);
+  }
+
+  private settle(reqId: number, value: ConvertResult | null, error: Error | null): void {
+    const p = this.pending.get(reqId);
+    if (!p) return;
+    this.pending.delete(reqId);
+    clearTimeout(p.timer);
+    if (error) p.reject(error);
+    else p.resolve(value as ConvertResult);
+  }
+
+  private failAll(error: Error): void {
+    for (const [reqId] of [...this.pending]) this.settle(reqId, null, error);
   }
 
   async init(): Promise<void> {
@@ -110,29 +114,39 @@ export class Sandbox {
 
   async convert(input: ConvertInput): Promise<ConvertResult> {
     await this.ready;
+    if (this.dead || this.destroyed) throw new Error('Sandbox is no longer available');
     return new Promise((resolve, reject) => {
       const reqId = this.nextId++;
-      this.pending.set(reqId, { resolve, reject });
-      // Strip function-ish payloads; send plain data (structured clone safe)
-      this.iframe.contentWindow!.postMessage(
-        {
-          kind: 'convert',
-          reqId,
-          payload: {
-            input: {
-              name: input.name,
-              type: input.type,
-              ext: input.ext,
-              data: input.data,
-            },
+      const timer = window.setTimeout(() => {
+        this.settle(reqId, null, new Error('Plugin timed out'));
+      }, CONVERT_TIMEOUT_MS);
+      this.pending.set(reqId, { resolve, reject, timer });
+      // Strip function-ish payloads; send plain data (structured clone safe).
+      this.port.postMessage({
+        kind: 'convert',
+        reqId,
+        payload: {
+          input: {
+            name: input.name,
+            type: input.type,
+            ext: input.ext,
+            data: input.data,
           },
         },
-        '*',
-      );
+      });
     });
   }
 
   destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.dead = true;
+    this.failAll(new Error('Sandbox destroyed'));
+    try {
+      this.port.close();
+    } catch {
+      // ignore
+    }
     this.iframe.remove();
   }
 }

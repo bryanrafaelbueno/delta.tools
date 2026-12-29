@@ -171,9 +171,12 @@ media tools do not depend on a third-party CDN.
 ## Plugin development
 
 Plugins run in a **sandboxed iframe** (`sandbox="allow-scripts"` only): opaque
-origin, no network, no cookies, no access to the parent page. Files move
-through `postMessage` as `ArrayBuffer`s, and installed plugins live in
-IndexedDB on your device.
+origin, no access to the parent page, and network access is restricted to the
+site's own `/api/proxy` (which strips cookies and blocks private/loopback
+hosts server-side). Files reach the plugin over a private `MessageChannel`,
+and installed plugins live in IndexedDB on your device. Because a plugin can
+still send data to public URLs through the proxy, only install plugins you
+trust.
 
 See [docs/PLUGIN_API.md](docs/PLUGIN_API.md) for the full authoring guide.
 The marketplace ships empty: sign in, publish a plugin from the Marketplace

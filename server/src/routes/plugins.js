@@ -1,10 +1,16 @@
 import { Router } from 'express';
 import { db, persistNow } from '../db.js';
 import { userFromToken } from '../auth.js';
-
-const DEFAULT_ICON = 'https://api.iconify.design/mdi/puzzle.svg?color=%2300d4aa';
+import { validatePlugin, DEFAULT_ICON } from '../plugin-validation.js';
+import { createRateLimiter } from '../rate-limit.js';
 
 export const pluginsRouter = Router();
+
+const installLimit = createRateLimiter({
+  windowMs: 60_000,
+  max: 60,
+  message: 'too many install requests — try again shortly',
+});
 
 function rowToPlugin(row) {
   return {
@@ -55,7 +61,7 @@ pluginsRouter.post('/', async (req, res) => {
     return res.json({ ok: true });
   }
 
-  const err = validate(id, name, version, description, inputs, outputs, entry);
+  const err = validatePlugin(req.body ?? {});
   if (err) return res.status(400).json({ error: err });
 
   const existing = db.prepare('SELECT * FROM plugins WHERE id = ?').get(id);
@@ -81,29 +87,13 @@ pluginsRouter.post('/', async (req, res) => {
   res.status(201).json({ plugin: rowToPlugin(row) });
 });
 
-// Bump download count when a plugin is fetched (used by clients on install)
-pluginsRouter.post('/:id/install', async (req, res) => {
-  const info = db.prepare('UPDATE plugins SET downloads = downloads + 1 WHERE id = ?').run(req.params.id);
+// Bump download count when an approved plugin is fetched (used by clients on
+// install). Pending/rejected plugins cannot be installed or counted.
+pluginsRouter.post('/:id/install', installLimit, async (req, res) => {
+  const info = db
+    .prepare("UPDATE plugins SET downloads = downloads + 1 WHERE id = ? AND status = 'approved'")
+    .run(req.params.id);
   if (info.changes === 0) return res.status(404).json({ error: 'Plugin not found' });
   await persistNow();
   res.json({ ok: true });
 });
-
-function validate(id, name, version, description, inputs, outputs, entry) {
-  if (!id || typeof id !== 'string' || !/^[a-z0-9][a-z0-9.-]{2,63}$/.test(id)) {
-    return 'id must be a lowercase reverse-domain identifier, e.g. com.example.tool';
-  }
-  if (!name || typeof name !== 'string' || name.length < 2 || name.length > 60) return 'name is required (2-60 chars)';
-  if (!version || typeof version !== 'string') return 'version is required';
-  if (!description || typeof description !== 'string') return 'description is required';
-  if (!Array.isArray(inputs) || inputs.length === 0 || !inputs.every((i) => typeof i === 'string' && /^[a-z0-9]{1,8}$/.test(i))) {
-    return 'inputs must be a non-empty array of file extensions';
-  }
-  if (!Array.isArray(outputs) || outputs.length === 0 || !outputs.every((o) => typeof o === 'string' && /^[a-z0-9]{1,8}$/.test(o))) {
-    return 'outputs must be a non-empty array of file extensions';
-  }
-  if (!entry || typeof entry !== 'string' || entry.length > 200_000) {
-    return 'entry (plugin code) is required and must be under 200KB';
-  }
-  return null;
-}

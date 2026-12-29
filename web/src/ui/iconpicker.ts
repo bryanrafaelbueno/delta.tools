@@ -9,6 +9,7 @@ import {
   type SvglIcon,
 } from './svgl';
 import { inlineSvg, svgToDataUri } from './icon-render';
+import { escapeHtml } from './escape';
 
 export interface PickedIcon {
   url: string;
@@ -144,8 +145,8 @@ export function openIconPicker(current?: PickedIcon): Promise<PickedIcon | null>
       grid.innerHTML = shown
         .map(
           (i) => `
-          <button class="ip-item ${i.custom ? 'ip-custom' : ''} ${selected?.id === i.id ? 'selected' : ''}" data-key="${i.id}" title="${i.title}">
-            <span class="svg-icon" data-src="${iconUrl(i)}"></span>
+          <button class="ip-item ${i.custom ? 'ip-custom' : ''} ${selected?.id === i.id ? 'selected' : ''}" data-key="${i.id}" title="${escapeHtml(i.title)}">
+            <span class="svg-icon" data-src="${escapeHtml(iconUrl(i))}"></span>
             ${i.custom ? '<span class="ip-custom-x">&#10005;</span>' : ''}
           </button>`,
         )
@@ -183,7 +184,7 @@ export function openIconPicker(current?: PickedIcon): Promise<PickedIcon | null>
       catsEl.innerHTML = entries
         .map(
           (c) =>
-            `<button class="ip-cat ${c.category === activeCat ? 'active' : ''}" data-cat="${c.category}">${c.category} <span>${c.total}</span></button>`,
+            `<button class="ip-cat ${c.category === activeCat ? 'active' : ''}" data-cat="${escapeHtml(c.category)}">${escapeHtml(c.category)} <span>${escapeHtml(c.total)}</span></button>`,
         )
         .join('');
       catsEl.querySelectorAll('.ip-cat').forEach((b) => {

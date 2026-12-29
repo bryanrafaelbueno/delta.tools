@@ -2,6 +2,10 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data:; media-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="5cilH3u6LxEPIY7-VQ9wowNWBtIGPM_uAaE75fbvMf4" />
     <meta
@@ -33,16 +37,7 @@
       rel="stylesheet"
     />
     <title>Delta.tools — Private Browser File Converter</title>
-    <script>
-      // Apply the saved theme before first paint so a reload never flashes a
-      // black/wrong-color screen while the JS bundle boots.
-      try {
-        var t = localStorage.getItem('delta_theme');
-        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
-      } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
-      }
-    </script>
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="app"></div>

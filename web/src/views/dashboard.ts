@@ -6,6 +6,7 @@ import { api } from '../api';
 import { toast } from '../ui/toast';
 import { registry } from '../converters/registry';
 import { renderIcon, hydrateSvgIconsAsync } from '../ui/icon-render';
+import { escapeHtml } from '../ui/escape';
 
 const HOME_CATEGORIES: Category[] = ['image', 'audio', 'video', 'document', 'archive', 'text'];
 
@@ -139,7 +140,7 @@ export function renderDashboard(): HTMLElement {
     results.hidden = false;
     positionResults();
     if (matches.length === 0) {
-      results.innerHTML = `<div class="search-empty">No tools match "${search.value.trim()}"</div>`;
+      results.innerHTML = `<div class="search-empty">No tools match "${escapeHtml(search.value.trim())}"</div>`;
       return;
     }
     results.innerHTML = matches.map(resultRow).join('');
@@ -176,17 +177,17 @@ export function renderDashboard(): HTMLElement {
 export function resultRow(def: ConverterDef): string {
   const fav = state.isFavorite(def.id);
   return `
-    <a class="search-result" href="/tool/${def.id}">
+    <a class="search-result" href="/tool/${escapeHtml(def.id)}">
       <span class="search-result-icon">${renderIcon(def.icon, def.iconColor, 18)}</span>
       <div class="search-result-info">
-        <div class="search-result-name">${def.name}</div>
-        <div class="search-result-desc">${def.description}</div>
+        <div class="search-result-name">${escapeHtml(def.name)}</div>
+        <div class="search-result-desc">${escapeHtml(def.description)}</div>
       </div>
       <span class="search-result-badges">
-        <span class="badge">${def.from} → ${def.to}</span>
+        <span class="badge">${escapeHtml(def.from)} → ${escapeHtml(def.to)}</span>
         <span class="badge">${CATEGORIES[def.category].label}</span>
       </span>
-      <button class="fav-btn ${fav ? 'fav-on' : ''}" data-fav="${def.id}" title="${fav ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
+      <button class="fav-btn ${fav ? 'fav-on' : ''}" data-fav="${escapeHtml(def.id)}" title="${fav ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
     </a>
   `;
 }
@@ -224,15 +225,15 @@ export function toolCard(def: ConverterDef): string {
   const multi = def.to === 'pdf-merge' ? ' ⧉' : '';
   const fav = state.isFavorite(def.id);
   return `
-    <a class="tool-card" href="/tool/${def.id}">
+    <a class="tool-card" href="/tool/${escapeHtml(def.id)}">
       <div class="tool-card-top">
         <div class="icon">${renderIcon(def.icon, def.iconColor, 20)}</div>
-        <button class="fav-btn ${fav ? 'fav-on' : ''}" data-fav="${def.id}" title="${fav ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
+        <button class="fav-btn ${fav ? 'fav-on' : ''}" data-fav="${escapeHtml(def.id)}" title="${fav ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
       </div>
-      <div class="name">${def.name}${multi}</div>
-      <div class="desc">${def.description}</div>
+      <div class="name">${escapeHtml(def.name)}${multi}</div>
+      <div class="desc">${escapeHtml(def.description)}</div>
       <div class="meta">
-        <span class="badge">${def.from} → ${def.to}</span>
+        <span class="badge">${escapeHtml(def.from)} → ${escapeHtml(def.to)}</span>
         <span class="badge">${CATEGORIES[def.category].label}</span>
       </div>
     </a>

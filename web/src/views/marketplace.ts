@@ -8,6 +8,7 @@ import { state } from '../state';
 import { openIconPicker, type PickedIcon } from '../ui/iconpicker';
 import { renderIcon, hydrateSvgIconsAsync } from '../ui/icon-render';
 import { svgIcons } from '../ui/svg-icons';
+import { escapeHtml } from '../ui/escape';
 
 export function renderMarketplace(): HTMLElement {
   const el = document.createElement('div');
@@ -83,7 +84,7 @@ export function renderMarketplace(): HTMLElement {
       });
     })
     .catch((err) => {
-      grid.innerHTML = `<div class="empty">Could not load marketplace: ${err instanceof Error ? err.message : String(err)}. Is the server running?</div>`;
+      grid.innerHTML = `<div class="empty">Could not load marketplace: ${escapeHtml(err instanceof Error ? err.message : String(err))}. Is the server running?</div>`;
     });
 
   return el;
@@ -91,18 +92,18 @@ export function renderMarketplace(): HTMLElement {
 
 function pluginCard(p: MarketplacePlugin, isInstalled: boolean): string {
   return `
-    <div class="plugin-card" data-open-plugin="${p.id}">
+    <div class="plugin-card" data-open-plugin="${escapeHtml(p.id)}">
       <div class="head">
         <div class="picon">${renderIcon(p.icon || svgIcons.plugin, p.iconColor, 22)}</div>
         <div>
-          <div class="pname">${p.name}</div>
-          <div class="pauthor">by ${p.author} · v${p.version}</div>
+          <div class="pname">${escapeHtml(p.name)}</div>
+          <div class="pauthor">by ${escapeHtml(p.author)} · v${escapeHtml(p.version)}</div>
         </div>
       </div>
-      <div class="pdesc">${p.description}</div>
+      <div class="pdesc">${escapeHtml(p.description)}</div>
       <div class="pfooter">
-        <div class="pstats">${p.inputs.map((i) => i.toUpperCase()).join(', ')} → ${p.outputs.map((o) => o.toUpperCase()).join(', ')} · ${p.downloads ?? 0} installs</div>
-        <button class="btn btn-primary" data-install="${p.id}" style="padding:5px 12px;font-size:12px" ${isInstalled ? 'disabled' : ''}>${isInstalled ? 'Installed' : 'Install'}</button>
+        <div class="pstats">${p.inputs.map((i) => escapeHtml(i.toUpperCase())).join(', ')} → ${p.outputs.map((o) => escapeHtml(o.toUpperCase())).join(', ')} · ${escapeHtml(p.downloads ?? 0)} installs</div>
+        <button class="btn btn-primary" data-install="${escapeHtml(p.id)}" style="padding:5px 12px;font-size:12px" ${isInstalled ? 'disabled' : ''}>${isInstalled ? 'Installed' : 'Install'}</button>
       </div>
     </div>
   `;

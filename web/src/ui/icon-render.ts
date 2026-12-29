@@ -1,3 +1,5 @@
+import { escapeHtml } from './escape.ts';
+
 // Renders a plugin icon: an SVG url (optionally tinted with a color) or a fallback.
 //
 // Cross-origin <img> is blocked by COEP: require-corp (needed for ffmpeg.wasm), so
@@ -121,9 +123,10 @@ export function svgToDataUri(svg: string, color?: string): string {
 export function renderIcon(icon: string, color?: string, size = 20): string {
   const isUrl = /^https?:\/\//.test(icon) || icon.startsWith('data:');
   if (!isUrl) {
-    return `<span style="font-size:${size}px;line-height:1">${icon}</span>`;
+    // Non-URL icons are plain text (never raw HTML) and must be escaped.
+    return `<span style="font-size:${size}px;line-height:1">${escapeHtml(icon)}</span>`;
   }
-  return `<span class="svg-icon" data-src="${icon}" data-color="${color || ''}" style="width:${size}px;height:${size}px"></span>`;
+  return `<span class="svg-icon" data-src="${escapeHtml(icon)}" data-color="${escapeHtml(color || '')}" style="width:${size}px;height:${size}px"></span>`;
 }
 
 // Fetches one SVG and returns its data URI, optionally tinted; used by the picker.

@@ -15,7 +15,9 @@
     "dev": "concurrently -n server,web -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w web\"",
     "gen:manifest": "node web/scripts/gen-tools-manifest.mjs",
     "build": "npm run gen:manifest && npm run build -w web",
-    "start": "npm run start -w server"
+    "start": "npm run start -w server",
+    "test": "npm run test:security",
+    "test:security": "node --test server/test/security.test.mjs web/tests/security.test.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

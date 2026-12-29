@@ -24,7 +24,11 @@ const storeId = process.env.BLOB_STORE_ID;
 async function loadFromBlob() {
   if (!isVercel || !process.env.BLOB_READ_WRITE_TOKEN) return;
   try {
-    const { blobs } = await blobList({ prefix: BLOB_NAME, storeId });
+    const { blobs } = await blobList({
+      prefix: BLOB_NAME,
+      storeId,
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    });
     const blob = blobs.find((b) => b.pathname === BLOB_NAME);
     if (blob) {
       const dl = await fetch(blob.url, {

@@ -11,6 +11,7 @@ import { state } from '../state';
 import { api } from '../api';
 import { icon } from '../ui/icons';
 import { renderIcon, hydrateSvgIconsAsync } from '../ui/icon-render';
+import { escapeHtml } from '../ui/escape';
 import {
   assertFileFitsMemory,
   estimatePeakBytes,
@@ -99,10 +100,10 @@ export function renderTool(id: string): HTMLElement {
   el.innerHTML = `
     <div>
       <div style="display:flex;align-items:center;gap:12px">
-        <h1 class="page-title" style="display:inline-flex;align-items:center;gap:8px"><span>${renderIcon(def.icon, def.iconColor, 22)}</span> ${def.name} converter</h1>
+        <h1 class="page-title" style="display:inline-flex;align-items:center;gap:8px"><span>${renderIcon(def.icon, def.iconColor, 22)}</span> ${escapeHtml(def.name)} converter</h1>
         <button class="icon-btn fav-toggle ${state.isFavorite(def.id) ? 'fav-on' : ''}" id="fav-toggle" title="${state.isFavorite(def.id) ? 'Remove from favorites' : 'Add to favorites'}">${icon('star')}</button>
       </div>
-      <div class="page-sub">${def.description} — free, private and 100% client-side. Your ${def.from.toUpperCase()} file is converted on your device and never uploaded.</div>
+      <div class="page-sub">${escapeHtml(def.description)} — free, private and 100% client-side. Your ${escapeHtml(def.from.toUpperCase())} file is converted on your device and never uploaded.</div>
     </div>
     <div class="panel">
       <div class="dropzone" id="dropzone">
@@ -494,8 +495,4 @@ function acceptType(ext: string): string {
     tar: 'application/x-tar',
   };
   return map[ext] ?? 'application/octet-stream';
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }

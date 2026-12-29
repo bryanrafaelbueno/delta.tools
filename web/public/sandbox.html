@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      Dedicated document for the plugin sandbox iframe (sandbox="allow-scripts",
+      opaque origin). It is NOT the app shell: it has its own CSP because it
+      needs eval to load plugin code, and network access limited to the app's
+      own /api/proxy endpoint.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-eval' 'unsafe-inline'; img-src 'none'; media-src 'none'; connect-src 'self' https://deltatools.vercel.app http://localhost:* http://127.0.0.1:*; style-src 'unsafe-inline'"
+    />
+  </head>
+  <body>
+    <script>
+      let converter = null;
+      let port = null;
+      const originalEval = eval;
+
+      async function handle(m) {
+        if (!m || typeof m !== 'object') return;
+        if (m.kind === 'convert' && converter) {
+          try {
+            const result = await converter(m.payload.input);
+            port.postMessage({ kind: 'result', reqId: m.reqId, payload: result });
+          } catch (err) {
+            port.postMessage({ kind: 'error', reqId: m.reqId, payload: String((err && err.message) || err) });
+          }
+        }
+      }
+
+      self.addEventListener('message', (event) => {
+        if (event.source !== parent) return;
+        const msg = event.data;
+        if (!msg || msg.kind !== 'init') return;
+        const nextPort = event.ports && event.ports[0];
+        if (!nextPort) return;
+        port = nextPort;
+        port.onmessage = (e) => {
+          void handle(e.data);
+        };
+        if (typeof port.start === 'function') port.start();
+        try {
+          // Run plugin code inside a function scope so 'return' works like module code.
+          const code = msg.payload && msg.payload.code;
+          const factory = originalEval('(function(){ ' + code + ' })');
+          const mod = factory();
+          if (!mod || typeof mod.convert !== 'function') {
+            throw new Error('Plugin must export a convert(input) function');
+          }
+          converter = mod.convert;
+          port.postMessage({ kind: 'ready' });
+        } catch (err) {
+          port.postMessage({ kind: 'error', payload: String((err && err.message) || err) });
+        }
+      });
+    </script>
+  </body>
+</html>

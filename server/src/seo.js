@@ -171,6 +171,9 @@ function injectMeta(html, { title, description, canonical, robots, jsonLd }) {
 }
 
 const ASSET_EXT = /\.[\w]+$/;
+// SPA routes whose parameter may contain dots (e.g. reverse-domain plugin ids
+// like /plugin/com.example.tool) — these must never be treated as assets.
+const ROUTE_PREFIXES = ['/plugin/', '/tool/', '/recent/', '/browse/'];
 
 export function seoHtmlMiddleware(webDist) {
   const templatePath = join(webDist, 'index.html');
@@ -179,9 +182,11 @@ export function seoHtmlMiddleware(webDist) {
     // Browsers/crawlers ask for text/html; curl and friends send */*.
     const accept = req.headers.accept || '*/*';
     if (!accept.includes('text/html') && !accept.includes('*/*')) return next();
-    // Never inject into asset-like paths that missed static (e.g. /foo.js).
+    // Never inject into asset-like paths that missed static (e.g. /foo.js),
+    // except for SPA routes whose parameter contains dots.
     const path = req.path.split('?')[0];
-    if (path !== '/' && ASSET_EXT.test(path)) return next();
+    const isSpaRoute = ROUTE_PREFIXES.some((p) => path.startsWith(p));
+    if (path !== '/' && !isSpaRoute && ASSET_EXT.test(path)) return next();
     let html;
     try {
       html = readFileSync(templatePath, 'utf8');

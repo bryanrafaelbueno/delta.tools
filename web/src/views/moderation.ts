@@ -4,6 +4,7 @@ import { toast } from '../ui/toast';
 import { convertWithPlugin } from '../plugins/manager';
 import { renderIcon, hydrateSvgIconsAsync } from '../ui/icon-render';
 import { svgIcons } from '../ui/svg-icons';
+import { escapeHtml } from '../ui/escape';
 import { createImagePreview, isImageOutput, openImagePreview, type ImagePreviewHandle } from '../ui/image-preview';
 import { formatBytes } from '../converters/helpers';
 import { extOf } from '../types';
@@ -146,7 +147,7 @@ export function renderModeration(): HTMLElement {
       plugins = res.plugins as MarketplacePlugin[];
       render();
     } catch (err) {
-      list.innerHTML = `<div class="empty">${err instanceof Error ? err.message : 'Could not load plugins'}</div>`;
+      list.innerHTML = `<div class="empty">${escapeHtml(err instanceof Error ? err.message : 'Could not load plugins')}</div>`;
     }
   }
 
@@ -156,7 +157,7 @@ export function renderModeration(): HTMLElement {
 
 function statusBadge(status: string): string {
   const cls = status === 'approved' ? 'badge-ok' : status === 'rejected' ? 'badge-bad' : 'badge-warn';
-  return `<span class="badge ${cls}">${status}</span>`;
+  return `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
 }
 
 // Files the moderator picked to test each plugin with, keyed by plugin id.
@@ -174,29 +175,31 @@ function updateInputLabel(root: HTMLElement, id: string): void {
 }
 
 function pluginBlock(p: MarketplacePlugin): string {
+  const id = escapeHtml(p.id);
+  const firstInput = escapeHtml(p.inputs[0] ?? '');
   return `
-    <div class="mod-plugin" data-id="${p.id}">
+    <div class="mod-plugin" data-id="${id}">
       <div class="head">
         <div class="picon">${renderIcon(p.icon || svgIcons.plugin, p.iconColor, 22)}</div>
         <div style="flex:1;min-width:0">
-          <div class="pname">${p.name} <span style="color:var(--text-muted);font-weight:400;font-size:12px">v${p.version}</span></div>
-          <div class="pauthor">by ${p.author} · ${p.inputs.map((i) => i.toUpperCase()).join(', ')} → ${p.outputs.map((o) => o.toUpperCase()).join(', ')}</div>
+          <div class="pname">${escapeHtml(p.name)} <span style="color:var(--text-muted);font-weight:400;font-size:12px">v${escapeHtml(p.version)}</span></div>
+          <div class="pauthor">by ${escapeHtml(p.author)} · ${p.inputs.map((i) => escapeHtml(i.toUpperCase())).join(', ')} → ${p.outputs.map((o) => escapeHtml(o.toUpperCase())).join(', ')}</div>
         </div>
         ${statusBadge(p.status)}
       </div>
-      <div class="pdesc">${p.description}</div>
+      <div class="pdesc">${escapeHtml(p.description)}</div>
       <div class="mod-actions">
-        <button class="btn btn-ghost" data-mod-code="${p.id}" style="padding:5px 12px;font-size:12px">View code</button>
-        <button class="btn btn-ghost" data-mod-upload="${p.id}" style="padding:5px 12px;font-size:12px">Upload input</button>
-        <input type="file" hidden data-mod-file="${p.id}" accept=".${p.inputs[0] ?? ''},${mimeFor(p.inputs[0] ?? 'txt')}" />
-        <span class="mod-input-label" data-mod-input="${p.id}" style="font-size:11.5px;color:var(--text-muted);display:none"></span>
-        <button class="btn btn-ghost" data-mod-clear="${p.id}" style="padding:2px 8px;font-size:11px;display:none" title="Clear custom input">&#10005;</button>
-        <button class="btn btn-ghost" data-mod-test="${p.id}" style="padding:5px 12px;font-size:12px">Run test</button>
+        <button class="btn btn-ghost" data-mod-code="${id}" style="padding:5px 12px;font-size:12px">View code</button>
+        <button class="btn btn-ghost" data-mod-upload="${id}" style="padding:5px 12px;font-size:12px">Upload input</button>
+        <input type="file" hidden data-mod-file="${id}" accept=".${firstInput},${mimeFor(p.inputs[0] ?? 'txt')}" />
+        <span class="mod-input-label" data-mod-input="${id}" style="font-size:11.5px;color:var(--text-muted);display:none"></span>
+        <button class="btn btn-ghost" data-mod-clear="${id}" style="padding:2px 8px;font-size:11px;display:none" title="Clear custom input">&#10005;</button>
+        <button class="btn btn-ghost" data-mod-test="${id}" style="padding:5px 12px;font-size:12px">Run test</button>
         <span style="flex:1"></span>
-        <button class="btn btn-primary" data-mod-approve="${p.id}" style="padding:5px 12px;font-size:12px" ${p.status === 'approved' ? 'disabled' : ''}>Approve</button>
-        <button class="btn btn-danger" data-mod-reject="${p.id}" style="padding:5px 12px;font-size:12px" ${p.status === 'rejected' ? 'disabled' : ''}>Reject</button>
+        <button class="btn btn-primary" data-mod-approve="${id}" style="padding:5px 12px;font-size:12px" ${p.status === 'approved' ? 'disabled' : ''}>Approve</button>
+        <button class="btn btn-danger" data-mod-reject="${id}" style="padding:5px 12px;font-size:12px" ${p.status === 'rejected' ? 'disabled' : ''}>Reject</button>
       </div>
-      <div class="mod-test-result" data-test-result="${p.id}"></div>
+      <div class="mod-test-result" data-test-result="${id}"></div>
     </div>
   `;
 }
@@ -207,7 +210,7 @@ function codeModal(p: MarketplacePlugin): void {
   overlay.innerHTML = `
     <div class="modal" style="width:min(860px,calc(100vw - 40px))">
       <div style="display:flex;align-items:center;gap:10px">
-        <h2>${p.name} <span style="color:var(--text-muted);font-weight:400;font-size:13px">v${p.version} by ${p.author}</span></h2>
+        <h2>${escapeHtml(p.name)} <span style="color:var(--text-muted);font-weight:400;font-size:13px">v${escapeHtml(p.version)} by ${escapeHtml(p.author)}</span></h2>
         <span style="flex:1"></span>
         <button class="icon-btn" data-close style="color:var(--text-muted)">&#10005;</button>
       </div>
@@ -225,7 +228,7 @@ function codeModal(p: MarketplacePlugin): void {
 }
 
 async function runTest(p: MarketplacePlugin, btn: HTMLButtonElement): Promise<void> {
-  const resultEl = document.querySelector(`[data-test-result="${p.id}"]`) as HTMLElement | null;
+  const resultEl = document.querySelector(`[data-test-result="${CSS.escape(p.id)}"]`) as HTMLElement | null;
   btn.disabled = true;
   btn.textContent = 'Testing…';
   testPreviews.get(p.id)?.revoke();
@@ -366,8 +369,4 @@ function buildOutputPreview(
     }
   }
   return null;
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }
